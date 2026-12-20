@@ -103,3 +103,27 @@ body{background:radial-gradient(ellipse at 13% 0%,#fff4df 0,transparent 35rem),r
 .resources .resource-card:nth-child(2n){background:linear-gradient(148deg,#fffefa 20%,#eaf5fb 100%)}
 .resources .resource-card:nth-child(3n){background:linear-gradient(148deg,#fffefa 24%,#fff2df 100%)}
 footer{background:linear-gradient(100deg,#fbf7eb,#edf8f2 48%,#eaf4f9)}
+
+/* Unified institutional palette: forest, parchment, antique gold */
+@font-face{font-family:"Literata";font-style:normal;font-weight:400 700;font-display:swap;src:url("fonts/literata-cyrillic.woff2") format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Literata";font-style:normal;font-weight:400 700;font-display:swap;src:url("fonts/literata-latin.woff2") format("woff2")}
+@font-face{font-family:"Source Sans 3";font-style:normal;font-weight:400 700;font-display:swap;src:url("fonts/source-sans-3-cyrillic.woff2") format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Source Sans 3";font-style:normal;font-weight:400 700;font-display:swap;src:url("fonts/source-sans-3-latin.woff2") format("woff2")}
+:root{--ink:#0E2F23;--muted:#4d5b54;--paper:#F8F6F0;--line:#d8d0c0;--accent:#B5945B;--bronze:#8d7040;--canvas:#F8F6F0}
+html,body{background:#F8F6F0;color:#0E2F23;font-family:"Source Sans 3","Segoe UI",Arial,sans-serif}
+h1,h2,h3,.association-intro h1,.leadership-card h3{font-family:"Literata",Georgia,serif;color:#0E2F23}
+header{background:#0E2F23;border-bottom:1px solid #B5945B}
+header .brand,header .brand span,header nav a,header .btn,header summary,header .mobile-menu,header .mobile-menu a{color:#F8F6F0}
+header nav a[aria-current]{border-bottom-color:#B5945B}
+header .btn{border-color:#B5945B;background:transparent}
+header .mobile-menu{border-color:rgba(181,148,91,.45)}
+header .mobile-menu summary{color:#F8F6F0}
+.kicker,.status,.professional-label{color:#8d7040}
+.btn{background:#0E2F23;border-color:#0E2F23;color:#F8F6F0}
+.btn:hover{background:#1b4636;color:#fff}
+.btn.secondary{background:transparent;color:#0E2F23;border-color:#B5945B}
+.card{background:#fffdf8;border-color:#d8d0c0}
+a:hover{color:#8d7040}
+footer{background:#0E2F23;color:#d9e4dc}
+footer a{color:#f0e2c4}
+.agar-feature,.agar-panel,.agar-detail{background:#fffdf8;border-color:#d8d0c0}
