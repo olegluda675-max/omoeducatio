@@ -691,9 +691,9 @@
   </footer>
 
   <!-- BUILT-IN INTERACTIVE DIGITAL ADVISOR BOT -->
-  <button class="advisor-fab" type="button" data-advisor-open aria-expanded="false" aria-controls="advisor-panel">
+  <button class="advisor-fab" type="button" data-advisor-open aria-expanded="false" aria-controls="advisor-panel" aria-label="Открыть Советника для пищевой индустрии">
     <span class="advisor-dot" aria-hidden="true"></span>
-    <span>Советник</span>
+    <span class="advisor-label">Советник</span>
   </button>
 
   <aside class="advisor-panel" id="advisor-panel" data-advisor-panel hidden aria-label="Советник для пищевой индустрии">
@@ -702,11 +702,16 @@
         <strong>Советник для пищевой индустрии</strong>
         <span>Подбор сервиса, НутриПротокол и лицензирование</span>
       </div>
-      <button class="advisor-close" type="button" data-advisor-close aria-label="Закрыть советника">✕</button>
+      <div class="advisor-head-actions">
+        <button class="advisor-tts" type="button" data-advisor-tts aria-pressed="false" title="Озвучивать ответы" hidden>🔊 Озвучка</button>
+        <button class="advisor-close" type="button" data-advisor-close aria-label="Закрыть советника">✕</button>
+      </div>
     </div>
+    <div id="advisor-voice-slot" class="advisor-voice-slot" hidden></div>
     <div class="advisor-feed" data-advisor-feed aria-live="polite">
       <div class="advisor-msg bot">Здравствуйте! Подскажу, как выстроить доказательную базу рецептуры («НутриПротокол» и «НутриДосье»), подготовить проект к господдержке («Поддержка.Tech») или оформить лицензию для вашего предприятия. Выберите тему или задайте вопрос.</div>
     </div>
+    <div class="advisor-voice-status" data-advisor-voice-status aria-live="polite"></div>
     <div class="advisor-chips">
       <button class="advisor-chip" type="button" data-advisor-chip="НутриПротокол">НутриПротокол</button>
       <button class="advisor-chip" type="button" data-advisor-chip="Вывод продукта в сети">Вывод в сети</button>
@@ -717,6 +722,7 @@
     </div>
     <form class="advisor-form" data-advisor-form>
       <input type="text" data-advisor-input placeholder="Например: вывод хлеба в сети, гранты..." aria-label="Ваш вопрос советнику">
+      <button class="advisor-mic" type="button" data-advisor-mic aria-label="Голосовой вопрос" title="Голосовой вопрос" hidden>🎤</button>
       <button type="submit">Найти</button>
     </form>
   </aside>

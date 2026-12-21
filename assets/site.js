@@ -469,32 +469,111 @@
     };
   }
 
-  function openAdvisor(){
+  var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+  var hasTTS = typeof window.speechSynthesis !== "undefined" && typeof window.SpeechSynthesisUtterance !== "undefined";
+  var ttsEnabled = false;
+  var activeProvider = null;
+  var ttsBtn = document.querySelector("[data-advisor-tts]");
+  var micBtn = document.querySelector("[data-advisor-mic]");
+  var voiceSlot = document.getElementById("advisor-voice-slot");
+  var voiceStatus = document.querySelector("[data-advisor-voice-status]");
+
+  if(ttsBtn && hasTTS) ttsBtn.hidden = false;
+  if(micBtn && SpeechRec) micBtn.hidden = false;
+
+  function speakText(text){
+    if(!ttsEnabled || !text) return;
+    if(activeProvider && typeof activeProvider.speak === "function"){
+      activeProvider.speak(text);
+      return;
+    }
+    if(!hasTTS) return;
+    try{
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = "ru-RU";
+      u.rate = 1.02;
+      window.speechSynthesis.speak(u);
+    }catch(e){}
+  }
+
+  function submitAdvisorQuery(q){
+    var val = (q || "").trim();
+    if(!val) return;
+    addAdvisorMsg("user", val);
+    window.dispatchEvent(new CustomEvent("advisor:query", { detail: { site: "omo", query: val } }));
+    var ans = resolveAdvisor(val);
+    addAdvisorMsg("bot", ans.text, ans.links);
+    speakText(ans.text);
+  }
+
+  function openAdvisor(focusInput){
     if(!panel) return;
     panel.hidden = false;
     if(fab) fab.setAttribute("aria-expanded","true");
-    if(advInput) advInput.focus();
+    window.dispatchEvent(new CustomEvent("advisor:open", { detail: { site: "omo" } }));
+    if(focusInput !== false && advInput) advInput.focus();
   }
   function closeAdvisor(){
     if(!panel) return;
     panel.hidden = true;
     if(fab) fab.setAttribute("aria-expanded","false");
+    if(hasTTS){ try{ window.speechSynthesis.cancel(); }catch(e){} }
   }
 
   document.querySelectorAll("[data-advisor-open]").forEach(function(btn){
     btn.addEventListener("click", function(){
       if(panel && !panel.hidden && btn === fab) closeAdvisor();
-      else openAdvisor();
+      else openAdvisor(true);
     });
   });
   if(closeBtn) closeBtn.addEventListener("click", closeAdvisor);
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape" && panel && !panel.hidden) closeAdvisor(); });
+
+  if(ttsBtn && hasTTS){
+    ttsBtn.addEventListener("click", function(){
+      ttsEnabled = !ttsEnabled;
+      ttsBtn.setAttribute("aria-pressed", ttsEnabled ? "true" : "false");
+      if(!ttsEnabled){ try{ window.speechSynthesis.cancel(); }catch(e){} }
+    });
+  }
+
+  if(micBtn && SpeechRec){
+    var rec = null;
+    var listening = false;
+    micBtn.addEventListener("click", function(){
+      if(activeProvider && typeof activeProvider.startListening === "function"){
+        activeProvider.startListening();
+        return;
+      }
+      if(listening && rec){ rec.stop(); return; }
+      try{
+        rec = new SpeechRec();
+        rec.lang = "ru-RU";
+        rec.interimResults = false;
+        rec.maxAlternatives = 1;
+        listening = true;
+        micBtn.classList.add("is-listening");
+        if(voiceStatus) voiceStatus.textContent = "Слушаю ваш вопрос…";
+        rec.onresult = function(ev){
+          var transcript = ev.results && ev.results[0] && ev.results[0][0] ? ev.results[0][0].transcript : "";
+          if(voiceStatus) voiceStatus.textContent = "";
+          if(transcript){ advInput.value = ""; submitAdvisorQuery(transcript); }
+        };
+        rec.onerror = function(){ if(voiceStatus) voiceStatus.textContent = "Не удалось распознать речь — напишите вопрос или попробуйте ещё раз."; };
+        rec.onend = function(){ listening = false; micBtn.classList.remove("is-listening"); };
+        rec.start();
+      }catch(err){
+        listening = false;
+        micBtn.classList.remove("is-listening");
+        if(voiceStatus) voiceStatus.textContent = "";
+      }
+    });
+  }
 
   document.querySelectorAll("[data-advisor-chip]").forEach(function(chip){
     chip.addEventListener("click", function(){
-      var text = chip.getAttribute("data-advisor-chip") || chip.textContent;
-      addAdvisorMsg("user", text);
-      var ans = resolveAdvisor(text);
-      addAdvisorMsg("bot", ans.text, ans.links);
+      submitAdvisorQuery(chip.getAttribute("data-advisor-chip") || chip.textContent);
     });
   });
 
@@ -503,12 +582,43 @@
       ev.preventDefault();
       var val = advInput.value.trim();
       if(!val) return;
-      addAdvisorMsg("user", val);
       advInput.value = "";
-      var ans = resolveAdvisor(val);
-      addAdvisorMsg("bot", ans.text, ans.links);
+      submitAdvisorQuery(val);
     });
   }
+
+  function updateMobileFab(){
+    if(!fab) return;
+    if(window.innerWidth <= 768){
+      fab.classList.toggle("is-visible-mobile", window.scrollY >= 420);
+    } else {
+      fab.classList.remove("is-visible-mobile");
+    }
+  }
+  window.addEventListener("scroll", updateMobileFab, { passive: true });
+  window.addEventListener("resize", updateMobileFab);
+  updateMobileFab();
+
+  window.OMOAdvisorVoiceBridge = {
+    version: "1.0",
+    open: function(){ openAdvisor(true); },
+    close: closeAdvisor,
+    ask: function(query){ openAdvisor(false); submitAdvisorQuery(query); },
+    getVoiceSlot: function(){ if(voiceSlot) voiceSlot.hidden = false; return voiceSlot; },
+    registerVoiceProvider: function(provider){
+      if(!provider || typeof provider !== "object") return false;
+      activeProvider = provider;
+      if(voiceSlot){
+        voiceSlot.hidden = false;
+        voiceSlot.innerHTML = "";
+        if(typeof provider.mount === "function"){
+          provider.mount(voiceSlot, window.OMOAdvisorVoiceBridge);
+        }
+      }
+      window.dispatchEvent(new CustomEvent("advisor:voice-provider-register", { detail: { site: "omo", name: provider.name || "external" } }));
+      return true;
+    }
+  };
 
   // Initialize default states
   renderB2B("launch");
