@@ -1,13 +1,237 @@
-const FAQ=[{"id": "A1", "q": "Что такое СФПП? Чем вы занимаетесь?", "answer": "Ассоциация объединяет разработчиков, производителей и дистрибьюторов специализированных и функциональных пищевых продуктов. Мы формируем согласованную позицию отрасли по регулированию, стандартам и доказательности и связываем науку с производством."}, {"id": "A2", "q": "Кто руководит Ассоциацией?", "answer": "Президент: Игорь Витальевич Минин. Исполнительный вице-президент: Олег Михайлович Омельченко. Функциональные вице-президенты курируют связи с отраслевыми объединениями и конгрессно-выставочную работу."}, {"id": "A3", "q": "Где вы находитесь? Как связаться?", "answer": "Фактический адрес офиса: Москва, ул. Щепкина, д. 29. Телефон +7 495 222-55-18, официальная почта Ассоциации sfpp@sfpp.ru, для прямых заявок omosfpp@outlook.com."}, {"id": "A7", "q": "Есть ли у Ассоциации стратегия?", "answer": "В обзоре приоритетов на 2027–2030 годы выделены: доказательность, нормативная среда, связь науки и производства, региональные проекты и ингредиентные технологии."}, {"id": "D1", "q": "Как научной организации начать сотрудничество?", "answer": "Опишите направление исследований и предмет сотрудничества в запросе. Связь науки и производства входит в число приоритетов."}, {"id": "D2", "q": "В каких мероприятиях участвует Ассоциация?", "answer": "Например, в сентябре 2026 года Ассоциация организовала коллективную экспозицию и экспертную сессию на ЗОЖ-Экспо, а в октябре участвовала в заседании Совета по развитию микробиологической промышленности и биотехнологий на БИОПРОМ."}, {"id": "E1", "q": "Нужен комментарий эксперта для СМИ", "answer": "Опишите тему, формат и срок публикации в запросе для СМИ, чтобы Ассоциация могла рассмотреть запрос."}, {"id": "E2", "q": "Я из органа власти или отраслевого союза", "answer": "Для запроса позиции отрасли или эксперта подготовьте обращение с темой «Запрос отраслевой позиции» или напишите на sfpp@sfpp.ru или для прямых заявок на omosfpp@outlook.com."}, {"id": "F1", "q": "Ты бот или человек?", "answer": "Я сценарный помощник и показываю подготовленные ответы. Чтобы связаться с сотрудником, нажмите «Написать в Ассоциацию»."}, {"id": "F4", "q": "Как связаться с человеком?", "answer": "Нажмите «Написать в Ассоциацию» или позвоните: +7 495 222-55-18."}, {"id": "F5", "q": "Вопрос не распознан (ответ по умолчанию)", "answer": "Я не нашёл точного ответа. Могу показать контакты Ассоциации или основные темы. Сайт не отправляет обращения."}, {"id": "dossier1", "q": "Что проверяет НутриДосье?", "answer": "Конкретное заявление о конкретной версии продукта: состав, стабильность заявленного свойства или комплект доказательств. Статус не переносится автоматически на другие рецептуры или партии.", "href": "https://xn--d1achthjkdi0h.xn--p1ai/#route-map"}, {"id": "dossier2", "q": "С чего начать производителю?", "answer": "Выберите группу продукта, укажите формулировку, которую хотите подтвердить, и соберите сведения о версии и партии. Карта покажет порядок проверки.", "href": "https://xn--d1achthjkdi0h.xn--p1ai/#products"}, {"id": "dossier3", "q": "Подходит ли мой батончик, хлеб или молочный продукт?", "answer": "Эти группы можно разобрать в демо. Выбор категории не подтверждает свойств продукта: для проверки нужны сведения по конкретной рецептуре.", "href": "https://xn--d1achthjkdi0h.xn--p1ai/#products"}, {"id": "dossier4", "q": "Как выглядит паспорт версии продукта?", "answer": "Название, версия рецептуры, партия и точное заявление образуют единицу проверки. По ней сопоставляют этикетку, документы и образец.", "href": "https://xn--d1achthjkdi0h.xn--p1ai/#criteria"}, {"id": "dossier5", "q": "Какие документы подготовить?", "answer": "Начните с маркировки, спецификации, сведений о партии и уже имеющихся протоколов испытаний. Перечень уточняется по выбранному заявлению.", "href": "https://xn--d1achthjkdi0h.xn--p1ai/#criteria"}, {"id": "dossier6", "q": "Что проверяют на этапе состава?", "answer": "Сверяют заявленный показатель, единицы, размер порции и документ, относящийся к этой версии продукта. Старый отчёт по другой рецептуре не заменяет подтверждение.", "href": "https://xn--d1achthjkdi0h.xn--p1ai/#route-map"}, {"id": "dossier7", "q": "Что меняется при проверке после хранения?", "answer": "Отдельно проверяют, относится ли результат к выбранным условиям и сроку; измерение при выпуске само по себе не подтверждает стабильность.", "href": "https://xn--d1achthjkdi0h.xn--p1ai/#route-map"}, {"id": "dossier8", "q": "Что делать, если сведений не хватает?", "answer": "Оставьте позицию открытой и укажите, какого подтверждения не хватает. Промежуточный статус не следует выдавать за положительный результат.", "href": "https://xn--d1achthjkdi0h.xn--p1ai/#route-map"}, {"id": "dossier9", "q": "Что делать после изменения рецептуры?", "answer": "Создайте отдельную версию и проверьте, какие документы остаются относимыми. Не переносите вывод на новый состав автоматически.", "href": "https://xn--d1achthjkdi0h.xn--p1ai/#criteria"}, {"id": "dossier10", "q": "Что получу на выходе?", "answer": "В демо доступен образец удостоверения: область проверки, статусы этапов и ограничения. Он не выдаётся как действующий документ.", "href": "https://xn--d1achthjkdi0h.xn--p1ai/#certificate"}, {"id": "dossier11", "q": "Гарантирует ли проверка доступ в торговые сети?", "answer": "Нет. Досье помогает показать закупщику проверяемые характеристики, а решение о размещении остаётся за площадкой.", "href": "https://xn--d1achthjkdi0h.xn--p1ai/#certificate"}, {"id": "dossier12", "q": "Когда нужен НутриПротокол?", "answer": "Когда заявленный вывод требует данных исследований с участием людей, используется отдельный клинический контур. Состав и лабораторные сведения остаются в продуктовом досье.", "href": "https://xn--o1aaem.com/nutriprotocol#stages"}, {"id": "dossier13", "q": "Где посмотреть сведения о депонировании?", "answer": "В РЦИС депонирована исходная редакция материалов НутриДосье (RP02). Более поздние обновления не входят в эту запись автоматически.", "href": "https://xn--d1achthjkdi0h.xn--p1ai/#deposition"}, {"id": "dossier14", "q": "Сохраняет ли демо моё обращение?", "answer": "Демо помогает составить текст на экране; оно не отправляет обращение само. Не вводите персональные данные, закрытые документы или сведения пациентов.", "href": "https://xn--d1achthjkdi0h.xn--p1ai/#request"}, {"id": "protocol1", "q": "Что можно сделать в открытом НутриПротоколе?", "answer": "Пройти пять этапов на условном примере и посмотреть, какие документы и решения появляются на каждом. Кабинетов и форм ввода данных здесь нет.", "href": "https://xn--o1aaem.com/nutriprotocol#stages"}, {"id": "protocol2", "q": "Как связаны НутриДосье и НутриПротокол?", "answer": "В продуктовом досье фиксируют версию, партию, заявление и доказательства о продукте. В клиническом контуре отдельно оценивают исследовательский вопрос, связанный с этим заявлением.", "href": "https://xn--d1achthjkdi0h.xn--p1ai/#route-map"}, {"id": "protocol3", "q": "Что входит в паспорт на первом этапе?", "answer": "Идентификатор, версия рецептуры, партия, точное заявление и перечень недостающих сведений. Эти поля связывают материалы с одним объектом.", "href": "https://xn--o1aaem.com/nutriprotocol#stages"}, {"id": "protocol4", "q": "Где проходит граница между доклиникой и работой с людьми?", "answer": "Доклиническое досье содержит сведения о продукте и исследованиях без участия людей. Наблюдения с участниками ведутся отдельно по утверждённому клиникой протоколу.", "href": "https://xn--o1aaem.com/nutriprotocol#stages"}, {"id": "protocol5", "q": "Что показывает пример матрицы исследования?", "answer": "Какие показатели нужны для исследовательского вопроса, на каких этапах они фиксируются и почему. Универсального набора анализов для всех продуктов нет.", "href": "https://xn--o1aaem.com/nutriprotocol#stages"}, {"id": "protocol6", "q": "Кто назначает параметры и интервалы?", "answer": "Их определяет медицинская команда в соответствии с конкретным протоколом. Демо показывает структуру, а не рекомендует обследования.", "href": "https://xn--o1aaem.com/nutriprotocol#stages"}, {"id": "protocol7", "q": "Как в демо учитывается пропущенный визит?", "answer": "Пропуск не подменяют числом. В рабочей методике фиксируют причину и проверяют, достаточно ли парных данных для предусмотренного вывода.", "href": "https://xn--o1aaem.com/nutriprotocol#example"}, {"id": "protocol8", "q": "Что происходит при открытом нежелательном событии?", "answer": "В учебном маршруте интерпретация блокируется до экспертной оценки. Открытое демо не предназначено для регистрации событий.", "href": "https://xn--o1aaem.com/nutriprotocol#outcome"}, {"id": "protocol9", "q": "Чем отличаются «эффект не показан» и «данных недостаточно»?", "answer": "Первое описывает результат анализа в заданных условиях, второе означает, что надёжный вывод по набору сделать нельзя. Ни одно не доказывает отсутствие эффекта во всех условиях.", "href": "https://xn--o1aaem.com/nutriprotocol#outcome"}, {"id": "protocol10", "q": "Что получает эксперт на последнем этапе?", "answer": "Проект заключения с исследовательским вопросом, качеством данных, основаниями и ограничениями. Итоговое решение принимает уполномоченный эксперт, не сайт.", "href": "https://xn--o1aaem.com/nutriprotocol#outcome"}, {"id": "protocol11", "q": "Что можно вернуть в продуктовое досье?", "answer": "Только согласованную сводку о версии продукта, выводе и ограничениях. Индивидуальные записи участников наружу не передаются.", "href": "https://xn--o1aaem.com/nutriprotocol#outcome"}, {"id": "protocol12", "q": "Можно ли ввести данные пациента в публичном демо?", "answer": "Нет. Открытый сайт не имеет кабинетов и форм ввода. Рабочие записи и связь с кодом участника остаются только в защищённом контуре клиники.", "href": "https://xn--o1aaem.com/nutriprotocol#example"}, {"id": "protocol13", "q": "Подтверждает ли демо лечебные свойства продукта?", "answer": "Нет. Оно показывает порядок проверки на условном примере и не выпускает подписанных медицинских заключений.", "href": "https://xn--o1aaem.com/nutriprotocol#outcome"}, {"id": "protocol14", "q": "Где посмотреть депонирование НутриПротокола?", "answer": "Исходные материалы НутриПротокола (RP03) входят в комплект редакции 1.0, депонированный в РЦИС. Это запись о материалах, а не заключение об эффективности.", "href": "https://xn--o1aaem.com/nutriprotocol#deposition"}, {"id": "support1", "q": "Для чего нужен Поддержка.Tech?", "answer": "Ресурс помогает описать проект и понять, какая поддержка нужна на его текущей стадии. Переход на сайт не означает автоматического одобрения.", "href": "https://xn--80ahaefyxhn.tech/"}, {"id": "support2", "q": "Как описать проект для первичного обсуждения?", "answer": "Укажите продукт или разработку, стадию, имеющийся результат, команду и один следующий шаг. Не включайте ноу-хау или лишние вложения в открытое обращение.", "href": "https://xn--80ahaefyxhn.tech/"}, {"id": "support3", "q": "Как сформулировать потребность в опытной партии?", "answer": "Опишите материал, требуемый объём, доступный прототип, критерии приёмки и условия использования результата.", "href": "https://xn--80ahaefyxhn.tech/"}, {"id": "support4", "q": "Как подготовиться к разговору о финансировании?", "answer": "Уточните стадию, предполагаемого заявителя, результат, сроки и подтверждения спроса. Публикация справки на сайте не означает, что заявка принята.", "href": "https://xn--80ahaefyxhn.tech/"}, {"id": "support5", "q": "Как выбрать между Поддержка.Tech и НутриДосье?", "answer": "Поддержка.Tech помогает сформулировать проект и потребность в поддержке. НутриДосье показывает, как проверять конкретное заявление о продукте.", "href": "https://xn--d1achthjkdi0h.xn--p1ai/"}, {"id": "support6", "q": "Куда идти с лабораторным результатом?", "answer": "Если нужно связать результат с составом и конкретной партией, начните с НутриДосье. Для оценки заявленного эффекта у людей требуется отдельный исследовательский маршрут.", "href": "https://xn--d1achthjkdi0h.xn--p1ai/#criteria"}];
+const FAQ=[
+  {id:"A1",q:"Что такое СФПП? Чем вы занимаетесь?",answer:"Ассоциация «СФПП» объединяет разработчиков, производителей и дистрибьюторов специализированных и функциональных пищевых продуктов в России и странах ЕАЭС. Мы связываем науку с производством, формируем отраслевую позицию и помогаем подтверждать свойства продукции."},
+  {id:"A2",q:"Кто руководит Ассоциацией?",answer:"Президент: Игорь Витальевич Минин. Исполнительный вице-президент: Олег Михайлович Омельченко. Вице-президент по работе с отраслевыми союзами: Роман Сергеевич Козырев."},
+  {id:"A3",q:"Где вы находитесь? Как связаться?",answer:"Офис: Москва, ул. Щепкина, д. 29. Телефон +7 495 222-55-18. Официальная почта Ассоциации: sfpp@sfpp.ru. Для прямых заявок: omosfpp@outlook.com."},
+  {id:"A7",q:"Есть ли у Ассоциации стратегия?",answer:"Стратегия 2027–2030 утверждена 16 сентября 2026 года. Приоритеты: доказательность, регулирование, наука и кадры, регионы и ингредиентные технологии."},
+  {id:"D1",q:"Как научной организации начать сотрудничество?",answer:"Опишите направление исследований и предмет сотрудничества. Научная база Ассоциации включает РЭУ им. Г. В. Плеханова, ВГУИТ и РУДН."},
+  {id:"D2",q:"В каких мероприятиях участвует Ассоциация?",answer:"В 2026 году СФПП организовала коллективную экспозицию на ЗОЖ-Экспо, участвовала в БИОПРОМ и представила отраслевые доклады на стратегических сессиях."},
+  {id:"E1",q:"Нужен комментарий эксперта для СМИ",answer:"Опишите тему, формат и срок публикации. Запрос можно направить на sfpp@sfpp.ru или omosfpp@outlook.com."},
+  {id:"E2",q:"Я из органа власти или отраслевого союза",answer:"Для запроса позиции отрасли подготовьте обращение и направьте его на официальную почту Ассоциации sfpp@sfpp.ru."},
+  {id:"F1",q:"Ты бот или человек?",answer:"Я сценарный помощник и показываю подготовленные ответы. Чтобы связаться с сотрудником, используйте контакты Ассоциации."},
+  {id:"F4",q:"Как связаться с человеком?",answer:"Напишите на sfpp@sfpp.ru или omosfpp@outlook.com либо позвоните: +7 495 222-55-18."},
+  {id:"F5",q:"Вопрос не распознан",answer:"Точного ответа нет. Откройте контакты Ассоциации. Сайт не отправляет обращения и не хранит персональные данные."},
+  {id:"dossier1",q:"Что проверяет НутриДосье?",answer:"Конкретное заявление о конкретной версии продукта: состав, стабильность свойства или комплект доказательств. Это добровольная дополнительная проверка, она не заменяет государственные реестры.",href:"https://xn--d1achthjkdi0h.xn--p1ai/"},
+  {id:"dossier2",q:"С чего начать производителю?",answer:"Откройте НутриДосье на нутридосье.рф, выберите группу продукта и сформулируйте заявление, которое нужно подтвердить.",href:"https://xn--d1achthjkdi0h.xn--p1ai/"},
+  {id:"protocol1",q:"Что можно сделать в открытом НутриПротоколе?",answer:"Пройти пять этапов на условном примере. Кабинетов и форм ввода данных пациентов здесь нет.",href:"nutriprotocol/"},
+  {id:"support1",q:"Для чего нужен Поддержка.Tech?",answer:"Ресурс помогает описать проект и понять, какая поддержка нужна на текущей стадии. Переход не означает одобрения заявки.",href:"https://xn--80ahaefyxhn.tech/"}
+];
+const TOPICS={
+  membership:"Обсуждение членства",
+  science:"Научное сотрудничество",
+  ingredient:"Ингредиентные технологии",
+  region:"Региональный проект",
+  member:"Обращение члена",
+  position:"Запрос отраслевой позиции",
+  expert:"Экспертный запрос",
+  media:"Запрос СМИ",
+  event:"Участие в мероприятии",
+  partner:"Предложение партнёрства",
+  documents:"Запрос документов"
+};
 const $=id=>document.getElementById(id);
-const TOPICS={membership:'Обсуждение членства',science:'Научное сотрудничество',ingredient:'Ингредиентные технологии',region:'Региональный проект',member:'Обращение члена',position:'Запрос отраслевой позиции',expert:'Экспертный запрос',media:'Запрос СМИ',event:'Участие в мероприятии',partner:'Предложение партнёрства',documents:'Запрос документов'};
-if($('topic')){const hints={membership:'Кто вы, направление деятельности, зачем хотите участвовать. Попросите актуальные условия и пакет документов.',science:'Направление исследований, предмет сотрудничества, ожидаемый результат.',ingredient:'Продукт или технология, стадия, исследовательская задача.',region:'Регион, состав команды, предмет кооперации.',member:'Организация, вопрос к аппарату, желаемый формат ответа.',position:'Тема, предмет отраслевой позиции, адресат и контекст.',expert:'Задача и формат экспертного взаимодействия; без медицинских данных.',media:'Редакция, тема, формат комментария и дата публикации.',event:'Событие, желаемый формат и цель участия.',partner:'Предмет партнёрства, компетенции и ожидаемый результат.',documents:'Название документа и нужная редакция.'};const initial=new URLSearchParams(location.search).get('topic');if(TOPICS[initial])$('topic').value=initial;function update(){const k=$('topic').value;$('topic-hint').textContent=hints[k];$('draft').value='Тема: '+TOPICS[k]+'\n\nЗдравствуйте!\n\n'+hints[k]+'\n\nПросим сообщить порядок дальнейшего взаимодействия.';$('copy-status').textContent='';}update();$('topic').addEventListener('change',update);$('copy').addEventListener('click',()=>{$('draft').focus();$('draft').select();$('copy-status').textContent='Текст выделен. Скопируйте его и отправьте самостоятельно. Заявка сайтом не отправлена.';});}
-if($('audience')){const groups={dossier:["dossier1", "dossier2", "dossier3", "dossier4", "dossier5", "dossier6", "dossier7", "dossier8", "dossier9", "dossier10", "dossier11", "dossier12", "dossier13", "dossier14"],protocol:["protocol1", "protocol2", "protocol3", "protocol4", "protocol5", "protocol6", "protocol7", "protocol8", "protocol9", "protocol10", "protocol11", "protocol12", "protocol13", "protocol14"],support:["support1", "support2", "support3", "support4", "support5", "support6"],company:['A1','A2','A3','A7','D2','F1','F4'],science:['D1','A7','A1','A2','A3','F1','F4'],media:['E1','E2','A2','D2','A3','F1','F4'],member:['D2','A7','A2','A3','F1','F4']};let misses=0;function render(){const q=$('faq-search').value.toLowerCase().trim(),segment=$('audience').value;const items=FAQ.filter(x=>groups[segment].includes(x.id)&&(!q||(x.q+' '+x.answer).toLowerCase().includes(q)));$('faq-list').replaceChildren();for(const x of items){const b=document.createElement('button');b.textContent=x.q;b.onclick=()=>{const p=document.createElement('p');p.textContent=x.answer;const a=document.createElement('a');a.textContent='Следующий шаг →';a.href=x.href||(segment==='science'?'/sfpp/contacts.html?topic=science':segment==='media'?'/sfpp/contacts.html?topic=media':segment==='member'?'/sfpp/contacts.html?topic=member':'/sfpp/join.html');$('faq-answer').replaceChildren(p,a);};$('faq-list').append(b);}if(!items.length){misses++;$('faq-answer').textContent=misses>=2?'Точного ответа нет. Воспользуйтесь кнопкой «Написать в Ассоциацию» ниже.':'По этой теме ответа нет. Измените тему или обратитесь в Ассоциацию.';}else $('faq-answer').textContent='';}render();$('audience').addEventListener('change',()=>{$('faq-search').value='';render();});$('faq-find').addEventListener('click',render);$('faq-search').addEventListener('keydown',e=>{if(e.key==='Enter')render();});$('faq-search').addEventListener('input',render);}
+const PII=/(?:@|\+7|\b8\s*\(?\d{3}|паспорт|снилс|телефон|email|e-mail)/i;
 
-const branchPoints=Array.from(document.querySelectorAll('.agar-point'));
-if(branchPoints.length){
- const selectBranch=()=>{const hash=location.hash;const active=branchPoints.find(a=>a.hash===hash)||branchPoints[0];
-   branchPoints.forEach(a=>a===active?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
- };
- window.addEventListener('hashchange',selectBranch);selectBranch();
+function headerNav(){
+  const header=document.querySelector(".site-header");
+  const toggle=document.querySelector(".menu-toggle");
+  if(!header||!toggle) return;
+  toggle.addEventListener("click",()=>{
+    const open=header.classList.toggle("nav-open");
+    toggle.setAttribute("aria-expanded",open?"true":"false");
+  });
 }
+
+if($("topic")){
+  const hints={
+    membership:"Наименование юрлица, ИНН/ОГРН, страна ЕАЭС и предмет обращения по членству. Не указывайте паспортные данные.",
+    science:"Направление исследований, предмет сотрудничества, ожидаемый результат.",
+    ingredient:"Продукт или технология, стадия, исследовательская задача.",
+    region:"Регион, предмет кооперации.",
+    member:"Организация, вопрос к аппарату, желаемый формат ответа.",
+    position:"Тема, предмет отраслевой позиции, адресат и контекст.",
+    expert:"Задача и формат экспертного взаимодействия; без медицинских данных.",
+    media:"Редакция, тема, формат комментария и дата публикации.",
+    event:"Событие, желаемый формат и цель участия.",
+    partner:"Предмет партнёрства, компетенции и ожидаемый результат.",
+    documents:"Название документа и нужная редакция."
+  };
+  const initial=new URLSearchParams(location.search).get("topic");
+  if(TOPICS[initial]) $("topic").value=initial;
+  function update(){
+    const k=$("topic").value;
+    $("topic-hint").textContent=hints[k];
+    $("draft").value="Тема: "+TOPICS[k]+"\n\nЗдравствуйте!\n\n"+hints[k]+"\n\nОфициальная почта Ассоциации: sfpp@sfpp.ru\nДля прямых заявок: omosfpp@outlook.com\n\nПросим сообщить порядок дальнейшего взаимодействия.";
+    $("copy-status").textContent="";
+  }
+  update();
+  $("topic").addEventListener("change",update);
+  $("copy").addEventListener("click",()=>{
+    $("draft").focus();
+    $("draft").select();
+    $("copy-status").textContent="Текст выделен. Скопируйте его и отправьте самостоятельно. Заявка сайтом не отправлена.";
+  });
+}
+
+if($("audience")){
+  const groups={
+    dossier:["dossier1","dossier2","A1","A3"],
+    protocol:["protocol1","A1","A3"],
+    support:["support1","A1","A3"],
+    company:["A1","A2","A3","A7","D2","F1","F4"],
+    science:["D1","A7","A1","A2","A3","F1","F4"],
+    media:["E1","E2","A2","D2","A3","F1","F4"],
+    member:["D2","A7","A2","A3","F1","F4"]
+  };
+  let misses=0;
+  function render(){
+    const q=$("faq-search").value.toLowerCase().trim();
+    const segment=$("audience").value;
+    const items=FAQ.filter(x=>groups[segment].includes(x.id)&&(!q||(x.q+" "+x.answer).toLowerCase().includes(q)));
+    $("faq-list").replaceChildren();
+    for(const x of items){
+      const b=document.createElement("button");
+      b.type="button";
+      b.textContent=x.q;
+      b.onclick=()=>{
+        const p=document.createElement("p");
+        p.textContent=x.answer;
+        const a=document.createElement("a");
+        a.textContent="Следующий шаг →";
+        a.href=x.href||(segment==="science"?"contacts.html?topic=science":segment==="media"?"contacts.html?topic=media":segment==="member"?"contacts.html?topic=member":"join.html");
+        $("faq-answer").replaceChildren(p,a);
+      };
+      $("faq-list").append(b);
+    }
+    if(!items.length){
+      misses++;
+      $("faq-answer").textContent=misses>=2?"Точного ответа нет. Используйте контакты Ассоциации.":"По этой теме ответа нет. Измените тему или обратитесь в Ассоциацию.";
+    }else $("faq-answer").textContent="";
+  }
+  render();
+  $("audience").addEventListener("change",()=>{$("faq-search").value="";render();});
+  $("faq-find").addEventListener("click",render);
+  $("faq-search").addEventListener("keydown",e=>{if(e.key==="Enter")render();});
+  $("faq-search").addEventListener("input",render);
+}
+
+function digits(value){return (value||"").replace(/\D/g,"");}
+function validInn(value){
+  const raw=(value||"").trim();
+  if(!raw) return true;
+  if(!/^\d+$/.test(raw.replace(/\s/g,""))) return false;
+  const n=digits(raw);
+  return n.length===10||n.length===12;
+}
+function validOgrn(value){
+  const raw=(value||"").trim();
+  if(!raw) return true;
+  if(!/^\d+$/.test(raw.replace(/\s/g,""))) return false;
+  const n=digits(raw);
+  return n.length===13||n.length===15;
+}
+function looksLikeLegalEntity(name){
+  return /(^|[\s«"'(\[])(ООО|АО|ПАО|ЗАО|ОАО|НАО|ИП|ФГУП|ФГБОУ|ФГБУ|ФГАОУ|АНО|НКО|ГУП|МУП|КФХ|ПК|фонд|ассоциация|университет|институт|LLC|JSC)([\s»"')\],.]|$)/i.test(name)
+    || /(университет|институт|ассоциаци)/i.test(name);
+}
+function looksLikePersonalName(name){
+  const parts=name.trim().split(/\s+/);
+  if(parts.length<2||parts.length>3) return false;
+  return parts.every(part=>/^[А-ЯЁ][а-яё-]+$/.test(part)||/^[А-ЯЁ]\.[А-ЯЁ]\.?$/.test(part));
+}
+
+function briefText(data){
+  return [
+    "Бриф членства / партнёрства · Ассоциация «СФПП»",
+    "Сайт не отправляет и не хранит эти сведения.",
+    "",
+    "Наименование юрлица: "+data.org,
+    "ИНН: "+(data.inn||"—"),
+    "ОГРН: "+(data.ogrn||"—"),
+    "Страна ЕАЭС: "+data.country,
+    "Тема обращения: "+data.tier,
+    "Предмет обращения: "+data.subject,
+    "",
+    "Официальная почта Ассоциации: sfpp@sfpp.ru",
+    "Для прямых заявок: omosfpp@outlook.com",
+    "",
+    "Просим сообщить актуальные условия участия и пакет документов."
+  ].join("\n");
+}
+
+function mailtoHref(address,data){
+  const subject=encodeURIComponent("Бриф СФПП: "+data.tier+" · "+data.org);
+  const body=encodeURIComponent(briefText(data));
+  return "mailto:"+address+"?subject="+subject+"&body="+body;
+}
+
+if($("brief-form")){
+  const form=$("brief-form");
+  const status=$("brief-status");
+  const sheet=$("brief-sheet");
+  function collect(){
+    return {
+      org:($("brief-org").value||"").trim(),
+      inn:($("brief-inn").value||"").trim(),
+      ogrn:($("brief-ogrn").value||"").trim(),
+      country:$("brief-country").value,
+      tier:$("brief-tier").value,
+      subject:$("brief-subject").value
+    };
+  }
+  function validate(data){
+    if(!data.org) return "Укажите наименование юридического лица.";
+    if(PII.test(data.org)||PII.test(data.inn)||PII.test(data.ogrn)) return "Указывайте только реквизиты организации, без почты, телефона и паспортных данных.";
+    if(looksLikePersonalName(data.org) && !looksLikeLegalEntity(data.org)) return "Укажите наименование юридического лица, а не ФИО сотрудника.";
+    if(!looksLikeLegalEntity(data.org) && data.org.split(/\s+/).length<2) return "Укажите полное наименование юридического лица.";
+    if(!data.inn && !data.ogrn) return "Укажите ИНН или ОГРН.";
+    if(data.inn && !validInn(data.inn)) return "ИНН должен содержать только 10 или 12 цифр.";
+    if(data.ogrn && !validOgrn(data.ogrn)) return "ОГРН должен содержать только 13 цифр, ОГРНИП — 15.";
+    return "";
+  }
+  function renderBrief(data){
+    $("brief-org-out").textContent=data.org;
+    $("brief-inn-out").textContent=data.inn||"—";
+    $("brief-ogrn-out").textContent=data.ogrn||"—";
+    $("brief-country-out").textContent=data.country;
+    $("brief-tier-out").textContent=data.tier;
+    $("brief-subject-out").textContent=data.subject;
+    $("brief-text").value=briefText(data);
+    $("brief-mail-official").href=mailtoHref("sfpp@sfpp.ru",data);
+    $("brief-mail-direct").href=mailtoHref("omosfpp@outlook.com",data);
+    sheet.hidden=false;
+  }
+  form.addEventListener("submit",e=>e.preventDefault());
+  $("brief-build").addEventListener("click",()=>{
+    const data=collect();
+    const error=validate(data);
+    status.textContent=error;
+    if(error){sheet.hidden=true;return;}
+    renderBrief(data);
+    status.textContent="Бриф собран в браузере. Сайт ничего не отправил и не сохранил.";
+  });
+  $("brief-copy").addEventListener("click",async()=>{
+    $("brief-text").focus();
+    $("brief-text").select();
+    try{await navigator.clipboard.writeText($("brief-text").value);status.textContent="Текст брифа скопирован.";}
+    catch(_){status.textContent="Текст выделен. Скопируйте его самостоятельно.";}
+  });
+  $("brief-print").addEventListener("click",()=>{
+    document.body.classList.add("print-brief");
+    window.print();
+    document.body.classList.remove("print-brief");
+  });
+}
+
+headerNav();
+
+/* Track A: nav-more dropdown close */
+(() => {
+  const more = document.querySelector(".nav-more");
+  if (!more) return;
+  document.addEventListener("click", (e) => {
+    if (more.open && !more.contains(e.target)) more.open = false;
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && more.open) more.open = false;
+  });
+})();

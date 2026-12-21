@@ -12,7 +12,7 @@
   --parchment:#F8F6F0;
   --parchment-2:#efece3;
   --gold:#B5945B;
-  --gold-2:#8d7040;
+  --gold-2:#7A5E2E;
   --ink:#14241d;
   --muted:#4d5b54;
   --line:#d8d0c0;
@@ -48,7 +48,7 @@ h3{font-size:1.35rem;margin-bottom:.55rem}
 section[id],.hero{scroll-margin-top:96px}
 .skip:focus{top:12px}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.kicker{margin:0 0 .7rem;color:var(--gold-2);font-size:.74rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.kicker{margin:0 0 .7rem;color:var(--gold-2);font-size:.8rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
 .lead{max-width:42rem;color:var(--muted);font-size:1.12rem}
 .fine{color:var(--muted);font-size:.86rem;line-height:1.55}
 
@@ -62,7 +62,7 @@ section[id],.hero{scroll-margin-top:96px}
 .header-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:78px}
 .brand{display:flex;flex-direction:column;text-decoration:none;color:var(--parchment)}
 .brand strong{font-family:var(--serif);font-size:1.28rem;font-weight:500;letter-spacing:-.02em}
-.brand span{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:#d8c39a}
+.brand span{font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:#d8c39a}
 .nav{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
 .nav a{color:#e7efe9;text-decoration:none;font-size:.86rem;padding:8px 0;border-bottom:1px solid transparent}
 .nav a:hover,.nav a[aria-current="true"]{color:#fff;border-bottom-color:var(--gold)}
@@ -205,4 +205,9 @@ fieldset.field{border:0;padding:0;margin:0 0 16px}
   .print-brief{display:block!important}
   body{background:#fff}
   .section{padding:20px 0;border:0}
+}
+/* === TRACK A: WCAG AA, TYPOGRAPHY, TAP TARGETS === */
+.site-header nav a,.menu-toggle,.btn,.button{min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:900px){
+  footer a{display:inline-flex;align-items:center;min-height:44px;padding:6px 4px}
 }

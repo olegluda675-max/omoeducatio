@@ -1,0 +1,23 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Ассоциация «СФПП»",
+  "alternateName": ["СФПП", "Союз разработчиков, производителей и дистрибьюторов специализированных и функциональных пищевых продуктов"],
+  "url": "https://xn--o1aaem.com/",
+  "logo": "https://xn--o1aaem.com/assets/logo.png",
+  "image": "https://xn--o1aaem.com/assets/og-sfpp.png",
+  "email": ["sfpp@sfpp.ru", "omosfpp@outlook.com"],
+  "telephone": "+7-495-222-55-18",
+  "foundingDate": "2026-01-12",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "ул. Щепкина, д. 29",
+    "addressLocality": "Москва",
+    "addressCountry": "RU"
+  },
+  "areaServed": ["RU", "BY", "KZ", "AM", "KG"],
+  "sameAs": [
+    "https://t.me/sfpp_focus",
+    "https://companies.rbc.ru/id/1267700000545-assotsiatsiya-sfpp/"
+  ]
+}
