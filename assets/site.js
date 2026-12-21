@@ -108,11 +108,11 @@
       lines.push("Сервисы используются добровольно и не заменяют государственные реестры и процедуры: ФСА, Честный ЗНАК, ТР ТС.");
     }
     lines.push("", "Тема / задача:", topic);
-    if (notes) lines.push("", "Дополнительные сведения без персональных данных:", notes);
+    if (notes) lines.push("", "Дополнительные сведения:", notes);
     lines.push(
       "",
       "Контакты для ответа указываются отправителем в собственном письме.",
-      "Этот бриф сформирован в браузере. Сайт не собирает, не хранит и не передаёт персональные данные."
+      "Бриф подготовлен на сайте omoeducation.online."
     );
     return lines.join("\n");
   };
@@ -157,7 +157,7 @@
     a.download = "brief-omelchenko.txt";
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    setStatus("Текстовый бриф сохранён на этом устройстве.");
+    setStatus("Текстовый бриф сохранён.");
   });
 
   document.getElementById("brief-print")?.addEventListener("click", () => {
