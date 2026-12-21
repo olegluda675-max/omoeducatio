@@ -425,17 +425,144 @@ headerNav();
     });
   });
 
+  // Interactive Botanical Industry Tree Controller
+  var treeMap = {
+    nutriprotocol: {
+      kicker: "Флагманский научный маршрут",
+      title: "НутриПротокол",
+      desc: "Единая методология научно-клинической оценки, сбора доказательной базы и подготовки документов для вывода специализированных и функциональных продуктов на рынок.",
+      pts: [
+        "Проверка соответствия заявляемых свойств требованиям ТР ТС 021/022/027 и ГОСТ",
+        "Поэтапная дорожная карта лабораторных и клинических испытаний",
+        "Депонированная редакция 1.0 (свидетельство РЦИС № 1021-436-243)"
+      ],
+      href: "nutriprotocol/",
+      cta: "Открыть НутриПротокол",
+      ask: "НутриПротокол"
+    },
+    nutridossier: {
+      kicker: "Цифровой паспорт рецептуры",
+      title: "НутриДосье",
+      desc: "Структурированное досье специализированного или функционального пищевого продукта для диалога с торговыми сетями, дистрибьюторами и экспертами.",
+      pts: [
+        "Систематизация нутриентного состава, норм потребления и маркировки",
+        "Оценка регуляторной готовности до запуска серийного производства",
+        "Публичный портал сервиса — нутридосье.рф"
+      ],
+      href: "https://xn--d1ahbdjlc9a3i.xn--p1ai/",
+      cta: "Открыть нутридосье.рф",
+      ask: "НутриДосье"
+    },
+    neprostoeda: {
+      kicker: "Доверие на полке",
+      title: "НеПростоЕда",
+      desc: "Публичный сервис добровольной проверки продуктов на полке, который помогает добросовестным производителям аргументировать пользу состава перед покупателем.",
+      pts: [
+        "Понятное представление доказанных свойств конечным потребителям",
+        "Дополняет государственные реестры и маркировку «Честный ЗНАК»",
+        "Публичный портал сервиса — непростоеда.рф"
+      ],
+      href: "https://xn--80ahca2bhagjll.xn--p1ai/",
+      cta: "Открыть непростоеда.рф",
+      ask: "НеПростоЕда"
+    },
+    support: {
+      kicker: "Финансовая и грантовая навигация",
+      title: "Поддержка.Tech",
+      desc: "Навигатор федеральных и региональных мер государственной поддержки для производственных, технологических и R&D-проектов пищевой индустрии.",
+      pts: [
+        "Самодиагностика готовности инвестиционного и научного проекта",
+        "Подбор релевантных программ субсидирования и институтов развития",
+        "Публичный портал сервиса — поддержка.tech"
+      ],
+      href: "https://xn--80ahaefyxhn.tech/",
+      cta: "Открыть поддержка.tech",
+      ask: "Поддержка.Tech"
+    },
+    science: {
+      kicker: "Научно-экспертный совет и вузы",
+      title: "Наука и стандарты",
+      desc: "Объединяем ведущие профильные университеты и отраслевых экспертов для научной экспертизы рецептур, разработки стандартов и подготовки кадров.",
+      pts: [
+        "Научно-экспертный совет Ассоциации и партнёрство с РЭУ, ВГУИТ и РУДН",
+        "Апробация новых ингредиентов и методик оценки пищевой ценности",
+        "Региональные программы и образовательные треки для технологов"
+      ],
+      href: "science.html",
+      cta: "Открыть раздел «Наука»",
+      ask: "Научно-экспертный совет"
+    },
+    agenda: {
+      kicker: "Отраслевой диалог B2B и B2G",
+      title: "Повестка и членство в СФПП",
+      desc: "Представляем консолидированную позицию производителей в диалоге с органами власти, торговыми сетями и институтами развития в России и ЕАЭС.",
+      pts: [
+        "Отраслевые позиции по регулированию и стандартизации продукции",
+        "Конгрессы, экспертные сессии и коллективные стенды на выставках",
+        "Обсуждение вступления в Ассоциацию и запрос актуальных документов"
+      ],
+      href: "join.html",
+      cta: "Обсудить участие в СФПП",
+      ask: "Членство и контакты"
+    }
+  };
+
+  var treeNodes = document.querySelectorAll("[data-tree-node]");
+  var treeBranches = document.querySelectorAll("[data-tree-branch]");
+  var treeDetail = document.querySelector("[data-tree-detail]");
+  function renderTree(key){
+    var item = treeMap[key];
+    if(!item || !treeDetail) return;
+    treeNodes.forEach(function(n){
+      var on = n.getAttribute("data-tree-node") === key;
+      n.classList.toggle("is-active", on);
+      n.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    treeBranches.forEach(function(b){
+      b.classList.toggle("is-active", b.getAttribute("data-tree-branch") === key);
+    });
+    var k = treeDetail.querySelector("[data-td-kicker]");
+    var t = treeDetail.querySelector("[data-td-title]");
+    var d = treeDetail.querySelector("[data-td-desc]");
+    var ul = treeDetail.querySelector("[data-td-pts]");
+    var a = treeDetail.querySelector("[data-td-link]");
+    var askBtn = treeDetail.querySelector("[data-td-ask]");
+    if(k) k.textContent = item.kicker;
+    if(t) t.textContent = item.title;
+    if(d) d.textContent = item.desc;
+    if(ul){
+      ul.innerHTML = "";
+      item.pts.forEach(function(p){ var li = document.createElement("li"); li.textContent = p; ul.appendChild(li); });
+    }
+    if(a){
+      a.setAttribute("href", item.href);
+      a.textContent = item.cta;
+      if(item.href.indexOf("http") === 0){ a.setAttribute("target","_blank"); a.setAttribute("rel","noopener noreferrer"); }
+      else { a.removeAttribute("target"); a.removeAttribute("rel"); }
+    }
+    if(askBtn){ askBtn.setAttribute("data-td-ask", item.ask); }
+  }
+  treeNodes.forEach(function(n){
+    n.addEventListener("click", function(){ renderTree(n.getAttribute("data-tree-node")); });
+  });
+
   function initSfppAdvisor(){
     if(document.querySelector(".sfpp-advisor-fab")) return;
     var isSub = location.pathname.indexOf("/nutriprotocol/") > -1 || location.pathname.indexOf("/nutridossier/") > -1;
     var pref = isSub ? "../" : "";
+
+    var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+    var hasTTS = typeof window.speechSynthesis !== "undefined" && typeof window.SpeechSynthesisUtterance !== "undefined";
+    var ttsEnabled = false;
+    var activeProvider = null;
 
     var fab = document.createElement("button");
     fab.type = "button";
     fab.className = "sfpp-advisor-fab";
     fab.setAttribute("aria-expanded", "false");
     fab.setAttribute("aria-controls", "sfpp-advisor-panel");
-    fab.innerHTML = '<span class="sfpp-advisor-dot" aria-hidden="true"></span><span>Советник СФПП</span>';
+    fab.setAttribute("aria-label", "Открыть Цифрового советника СФПП");
+    fab.innerHTML = '<span class="sfpp-advisor-dot" aria-hidden="true"></span><span class="sfpp-advisor-label">Советник СФПП</span>';
 
     var panel = document.createElement("aside");
     panel.className = "sfpp-advisor-panel";
@@ -443,8 +570,12 @@ headerNav();
     panel.hidden = true;
     panel.setAttribute("aria-label", "Цифровой советник СФПП");
     panel.innerHTML =
-      '<div class="sfpp-advisor-head"><div><strong>Цифровой советник СФПП</strong><span>Навигация по сервисам, НутриПротоколу и каталогу 2027</span></div><button type="button" class="sfpp-advisor-close" aria-label="Закрыть советника">✕</button></div>' +
-      '<div class="sfpp-advisor-feed" aria-live="polite"><div class="sfpp-advisor-msg bot">Здравствуйте! Помогу сориентироваться в направлениях Ассоциации «СФПП», маршруте «НутриПротокол», сервисах «НутриДосье», «НеПростоЕда» и «Поддержка.Tech», а также скачать каталог 2027 года. Выберите тему или напишите вопрос.</div></div>' +
+      '<div class="sfpp-advisor-head"><div><strong>Цифровой советник СФПП</strong><span>Навигация по сервисам, НутриПротоколу и каталогу 2027</span></div><div class="sfpp-advisor-head-actions">' +
+      (hasTTS ? '<button type="button" class="sfpp-advisor-tts" aria-pressed="false" title="Озвучивать ответы">🔊 Озвучка</button>' : '') +
+      '<button type="button" class="sfpp-advisor-close" aria-label="Закрыть советника">✕</button></div></div>' +
+      '<div id="advisor-voice-slot" class="sfpp-advisor-voice-slot" hidden></div>' +
+      '<div class="sfpp-advisor-feed" aria-live="polite"><div class="sfpp-advisor-msg bot">Здравствуйте! Помогу сориентироваться в направлениях Ассоциации «СФПП», маршруте «НутриПротокол», сервисах «НутриДосье», «НеПростоЕда» и «Поддержка.Tech», а также скачать каталог 2027 года. Выберите тему, напишите или задайте вопрос голосом.</div></div>' +
+      '<div class="sfpp-advisor-voice-status" aria-live="polite"></div>' +
       '<div class="sfpp-advisor-chips">' +
         '<button type="button" class="sfpp-advisor-chip" data-q="НутриПротокол">НутриПротокол</button>' +
         '<button type="button" class="sfpp-advisor-chip" data-q="НутриДосье">НутриДосье</button>' +
@@ -453,15 +584,37 @@ headerNav();
         '<button type="button" class="sfpp-advisor-chip" data-q="Каталог 2027">Каталог 2027</button>' +
         '<button type="button" class="sfpp-advisor-chip" data-q="Членство и контакты">Членство</button>' +
       '</div>' +
-      '<form class="sfpp-advisor-form"><input type="text" placeholder="Например: НутриПротокол, гранты, членство..." aria-label="Вопрос советнику"><button type="submit">Найти</button></form>';
+      '<form class="sfpp-advisor-form"><input type="text" placeholder="Например: НутриПротокол, гранты, членство..." aria-label="Вопрос советнику">' +
+      (SpeechRec ? '<button type="button" class="sfpp-advisor-mic" aria-label="Голосовой вопрос" title="Голосовой вопрос">🎤</button>' : '') +
+      '<button type="submit">Найти</button></form>';
 
     document.body.appendChild(fab);
     document.body.appendChild(panel);
 
     var feed = panel.querySelector(".sfpp-advisor-feed");
     var closeBtn = panel.querySelector(".sfpp-advisor-close");
+    var ttsBtn = panel.querySelector(".sfpp-advisor-tts");
+    var micBtn = panel.querySelector(".sfpp-advisor-mic");
+    var voiceSlot = panel.querySelector("#advisor-voice-slot");
+    var voiceStatus = panel.querySelector(".sfpp-advisor-voice-status");
     var advForm = panel.querySelector(".sfpp-advisor-form");
     var advInput = advForm.querySelector("input");
+
+    function speakText(text){
+      if(!ttsEnabled || !text) return;
+      if(activeProvider && typeof activeProvider.speak === "function"){
+        activeProvider.speak(text);
+        return;
+      }
+      if(!hasTTS) return;
+      try{
+        window.speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(text);
+        u.lang = "ru-RU";
+        u.rate = 1.02;
+        window.speechSynthesis.speak(u);
+      }catch(e){}
+    }
 
     function pushMsg(role, text, links){
       var d = document.createElement("div");
@@ -483,92 +636,173 @@ headerNav();
       }
       feed.appendChild(d);
       feed.scrollTop = feed.scrollHeight;
+      if(role === "bot") speakText(text);
     }
 
     function answer(q){
       var s = (q || "").toLowerCase();
       if(s.indexOf("протокол") > -1 || s.indexOf("клинич") > -1 || s.indexOf("исследован") > -1){
         return {
-          text: "«НутриПротокол» описывает пять этапов доказательства свойств продукта: паспорт рецептуры, доклиническое досье, матрицу исследования, проверку данных и структурированный вывод.",
-          links: [
-            {label:"Открыть НутриПротокол", href: pref + "nutriprotocol/"},
-            {label:"Написать по проекту", href:"mailto:omosfpp@outlook.com?subject=" + encodeURIComponent("Вопрос по НутриПротоколу")}
-          ]
+          text: "«НутриПротокол» — флагманский научно-клинический маршрут подтверждения заявляемых свойств специализированных и функциональных продуктов. Собирает требования ТР ТС, ГОСТ, лабораторную и клиническую доказательную базу.",
+          links: [{ label: "Открыть НутриПротокол", href: pref + "nutriprotocol/" }, { label: "Подготовить бриф", href: pref + "join.html#brief-builder" }]
         };
       }
-      if(s.indexOf("досье") > -1 || s.indexOf("состав") > -1 || s.indexOf("проверк") > -1){
+      if(s.indexOf("досье") > -1 || s.indexOf("рецептур") > -1 || s.indexOf("маркиров") > -1){
         return {
-          text: "«НутриДосье» (нутридосье.рф) помогает разобрать состав, производственные условия и доказательность заявленных свойств конкретной версии продукта.",
-          links: [
-            {label:"Открыть нутридосье.рф", href:"https://xn--d1achthjkdi0h.xn--p1ai/"},
-            {label:"НутриПротокол", href: pref + "nutriprotocol/"}
-          ]
+          text: "«НутриДосье» — цифровой паспорт специализированного или функционального пищевого продукта для работы с торговыми сетями, дистрибьюторами и экспертами.",
+          links: [{ label: "Перейти на нутридосье.рф", href: "https://xn--d1ahbdjlc9a3i.xn--p1ai/" }, { label: "Обзор на сайте СФПП", href: pref + "nutridossier/" }]
         };
       }
-      if(s.indexOf("непростоеда") > -1 || s.indexOf("покупател") > -1 || s.indexOf("полк") > -1){
+      if(s.indexOf("непросто") > -1 || s.indexOf("полк") > -1 || s.indexOf("потребител") > -1){
         return {
-          text: "«НеПростоЕда» (непростоеда.рф) — открытый сервис добровольной проверки продуктов для покупателей, дополняющий систему «Честный ЗНАК».",
-          links: [{label:"Открыть непростоеда.рф", href:"https://xn--80ahca2bhagjll.xn--p1ai/"}]
+          text: "«НеПростоЕда» — сервис добровольной публичной проверки продуктов на полке, дополняющий государственные реестры и маркировку «Честный ЗНАК».",
+          links: [{ label: "Открыть непростоеда.рф", href: "https://xn--80ahca2bhagjll.xn--p1ai/" }]
         };
       }
-      if(s.indexOf("поддержк") > -1 || s.indexOf("грант") > -1 || s.indexOf("субсид") > -1 || s.indexOf("инвест") > -1){
+      if(s.indexOf("поддерж") > -1 || s.indexOf("грант") > -1 || s.indexOf("субсид") > -1 || s.indexOf("гос") > -1){
         return {
-          text: "«Поддержка.Tech» (поддержка.tech) предназначен для самодиагностики инвестиционного проекта и навигации по федеральным и региональным мерам поддержки пищевой индустрии.",
-          links: [{label:"Открыть поддержка.tech", href:"https://xn--80ahaefyxhn.tech/"}]
+          text: "«Поддержка.Tech» помогает оценить готовность инвестиционного или научного проекта пищевой отрасли и подобрать федеральные и региональные меры государственной поддержки.",
+          links: [{ label: "Открыть поддержка.tech", href: "https://xn--80ahaefyxhn.tech/" }]
         };
       }
       if(s.indexOf("каталог") > -1 || s.indexOf("буклет") > -1 || s.indexOf("pdf") > -1){
         return {
-          text: "Публичный каталог Ассоциации «СФПП» на 2027 год доступен для скачивания в PDF — в нём собраны направления работы, научная база и точки входа.",
-          links: [{label:"Скачать каталог 2027 (PDF)", href: pref + "assets/sfpp-buklet.pdf"}]
+          text: "Официальный публичный каталог Ассоциации «СФПП» на 2027 год доступен для скачивания в формате PDF.",
+          links: [{ label: "Скачать каталог 2027 (PDF)", href: pref + "assets/sfpp-buklet.pdf" }, { label: "Стратегия 2027–2030", href: pref + "strategy.html" }]
         };
       }
-      if(s.indexOf("членств") > -1 || s.indexOf("вступ") > -1 || s.indexOf("контакт") > -1 || s.indexOf("почт") > -1 || s.indexOf("лиценз") > -1){
+      if(s.indexOf("наук") > -1 || s.indexOf("нэс") > -1 || s.indexOf("вуз") > -1 || s.indexOf("совет") > -1){
         return {
-          text: "Актуальные условия членства и пакет документов запрашиваются у Ассоциации (решение о приёме принимает Президиум). Официальная почта: sfpp@sfpp.ru; прямые заявки и лицензирование сервисов: omosfpp@outlook.com.",
-          links: [
-            {label:"Порядок вступления", href: pref + "join.html"},
-            {label:"Написать sfpp@sfpp.ru", href:"mailto:sfpp@sfpp.ru?subject=" + encodeURIComponent("Членство в Ассоциации СФПП")},
-            {label:"Написать omosfpp@outlook.com", href:"mailto:omosfpp@outlook.com?subject=" + encodeURIComponent("Прямая заявка СФПП")}
-          ]
+          text: "Научно-экспертный совет Ассоциации объединяет профильные вузы (РЭУ им. Г. В. Плеханова, ВГУИТ, РУДН) и отраслевых специалистов по оценке рецептур и стандартам.",
+          links: [{ label: "Наука и регионы", href: pref + "science.html" }, { label: "Контакты", href: pref + "contacts.html" }]
+        };
+      }
+      if(s.indexOf("член") > -1 || s.indexOf("вступ") > -1 || s.indexOf("контакт") > -1 || s.indexOf("почт") > -1){
+        return {
+          text: "Условия вступления и пакет документов направляются по запросу в Ассоциацию (sfpp@sfpp.ru), прямые проектные обращения — на omosfpp@outlook.com. Решение о приёме принимает Президиум.",
+          links: [{ label: "Обсудить членство", href: pref + "join.html" }, { label: "Контакты Ассоциации", href: pref + "contacts.html" }]
         };
       }
       return {
-        text: "Могу подсказать по «НутриПротоколу», «НутриДосье», «НеПростоЕда», «Поддержка.Tech», каталогу 2027 года, научной базе (РЭУ, ВГУИТ, РУДН) или порядку вступления в Ассоциацию. Выберите тему ниже.",
-        links: [
-          {label:"НутриПротокол", href: pref + "nutriprotocol/"},
-          {label:"Каталог 2027", href: pref + "assets/sfpp-buklet.pdf"}
-        ]
+        text: "Уточните, пожалуйста, задачу: «НутриПротокол», «НутриДосье», «НеПростоЕда», «Поддержка.Tech», «Научно-экспертный совет», «Каталог 2027» или «Членство».",
+        links: [{ label: "Подготовить бриф", href: pref + "join.html#brief-builder" }, { label: "Контакты", href: pref + "contacts.html" }]
       };
     }
 
-    function openPanel(){ panel.hidden = false; fab.setAttribute("aria-expanded","true"); advInput.focus(); }
-    function closePanel(){ panel.hidden = true; fab.setAttribute("aria-expanded","false"); }
-
-    fab.addEventListener("click", function(){ if(panel.hidden) openPanel(); else closePanel(); });
-    closeBtn.addEventListener("click", closePanel);
-    document.querySelectorAll("[data-sfpp-advisor-open]").forEach(function(btn){
-      btn.addEventListener("click", openPanel);
-    });
-    panel.querySelectorAll(".sfpp-advisor-chip").forEach(function(ch){
-      ch.addEventListener("click", function(){
-        var q = ch.getAttribute("data-q") || ch.textContent;
-        pushMsg("user", q);
-        var res = answer(q);
-        pushMsg("bot", res.text, res.links);
-      });
-    });
-    advForm.addEventListener("submit", function(ev){
-      ev.preventDefault();
-      var val = advInput.value.trim();
+    function openAdvisor(focusInput){
+      panel.hidden = false;
+      fab.setAttribute("aria-expanded", "true");
+      window.dispatchEvent(new CustomEvent("advisor:open", { detail: { site: "sfpp" } }));
+      if(focusInput) advInput.focus();
+    }
+    function closeAdvisor(){
+      panel.hidden = true;
+      fab.setAttribute("aria-expanded", "false");
+      if(hasTTS){ try{ window.speechSynthesis.cancel(); }catch(e){} }
+    }
+    function submitQuery(q){
+      var val = (q || "").trim();
       if(!val) return;
       pushMsg("user", val);
-      advInput.value = "";
+      window.dispatchEvent(new CustomEvent("advisor:query", { detail: { site: "sfpp", query: val } }));
       var res = answer(val);
       pushMsg("bot", res.text, res.links);
-    });
-  }
+    }
 
-  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", initSfppAdvisor);
-  else initSfppAdvisor();
+    fab.addEventListener("click", function(){ if(panel.hidden) openAdvisor(true); else closeAdvisor(); });
+    closeBtn.addEventListener("click", closeAdvisor);
+    document.addEventListener("keydown", function(e){ if(e.key === "Escape" && !panel.hidden) closeAdvisor(); });
+
+    if(ttsBtn){
+      ttsBtn.addEventListener("click", function(){
+        ttsEnabled = !ttsEnabled;
+        ttsBtn.setAttribute("aria-pressed", ttsEnabled ? "true" : "false");
+        if(!ttsEnabled && hasTTS){ try{ window.speechSynthesis.cancel(); }catch(e){} }
+      });
+    }
+
+    if(micBtn && SpeechRec){
+      var rec = null;
+      var listening = false;
+      micBtn.addEventListener("click", function(){
+        if(activeProvider && typeof activeProvider.startListening === "function"){
+          activeProvider.startListening();
+          return;
+        }
+        if(listening && rec){ rec.stop(); return; }
+        try{
+          rec = new SpeechRec();
+          rec.lang = "ru-RU";
+          rec.interimResults = false;
+          rec.maxAlternatives = 1;
+          listening = true;
+          micBtn.classList.add("is-listening");
+          voiceStatus.textContent = "Слушаю ваш вопрос…";
+          rec.onresult = function(ev){
+            var transcript = ev.results && ev.results[0] && ev.results[0][0] ? ev.results[0][0].transcript : "";
+            voiceStatus.textContent = "";
+            if(transcript){ advInput.value = transcript; submitQuery(transcript); advInput.value = ""; }
+          };
+          rec.onerror = function(){ voiceStatus.textContent = "Не удалось распознать речь — напишите вопрос или попробуйте ещё раз."; };
+          rec.onend = function(){ listening = false; micBtn.classList.remove("is-listening"); };
+          rec.start();
+        }catch(err){
+          listening = false;
+          micBtn.classList.remove("is-listening");
+          voiceStatus.textContent = "";
+        }
+      });
+    }
+
+    panel.querySelectorAll(".sfpp-advisor-chip").forEach(function(ch){
+      ch.addEventListener("click", function(){ submitQuery(ch.getAttribute("data-q")); });
+    });
+    advForm.addEventListener("submit", function(e){
+      e.preventDefault();
+      var q = advInput.value.trim();
+      if(!q) return;
+      advInput.value = "";
+      submitQuery(q);
+    });
+    document.querySelectorAll("[data-open-sfpp-advisor]").forEach(function(btn){
+      btn.addEventListener("click", function(){ openAdvisor(true); });
+    });
+    document.querySelectorAll("[data-td-ask]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        openAdvisor(false);
+        submitQuery(btn.getAttribute("data-td-ask"));
+      });
+    });
+
+    function updateMobileFab(){
+      if(window.innerWidth <= 768){
+        fab.classList.toggle("is-visible-mobile", window.scrollY >= 420);
+      } else {
+        fab.classList.remove("is-visible-mobile");
+      }
+    }
+    window.addEventListener("scroll", updateMobileFab, { passive: true });
+    window.addEventListener("resize", updateMobileFab);
+    updateMobileFab();
+
+    window.SFPPAdvisorVoiceBridge = {
+      version: "1.0",
+      open: function(){ openAdvisor(true); },
+      close: closeAdvisor,
+      ask: function(query){ openAdvisor(false); submitQuery(query); },
+      getVoiceSlot: function(){ voiceSlot.hidden = false; return voiceSlot; },
+      registerVoiceProvider: function(provider){
+        if(!provider || typeof provider !== "object") return false;
+        activeProvider = provider;
+        voiceSlot.hidden = false;
+        voiceSlot.innerHTML = "";
+        if(typeof provider.mount === "function"){
+          provider.mount(voiceSlot, window.SFPPAdvisorVoiceBridge);
+        }
+        window.dispatchEvent(new CustomEvent("advisor:voice-provider-register", { detail: { site: "sfpp", name: provider.name || "external" } }));
+        return true;
+      }
+    };
+  }
+  initSfppAdvisor();
 })();

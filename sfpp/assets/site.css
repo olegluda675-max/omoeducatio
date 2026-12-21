@@ -1,15 +1,15 @@
-@font-face{font-family:"Source Serif 4";src:url("fonts/source-serif-4-cyrillic-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:"Source Serif 4";src:url("fonts/source-serif-4-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:"Source Serif 4";src:url("fonts/source-serif-4-cyrillic-600-normal.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:"Source Serif 4";src:url("fonts/source-serif-4-latin-600-normal.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:"Source Serif 4";src:url("fonts/source-serif-4-cyrillic-400-italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:"Source Serif 4";src:url("fonts/source-serif-4-latin-400-italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:"Source Sans 3";src:url("fonts/source-sans-3-cyrillic-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:"Source Sans 3";src:url("fonts/source-sans-3-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:"Source Sans 3";src:url("fonts/source-sans-3-cyrillic-500-normal.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:"Source Sans 3";src:url("fonts/source-sans-3-latin-500-normal.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:"Source Sans 3";src:url("fonts/source-sans-3-cyrillic-600-normal.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:"Source Sans 3";src:url("fonts/source-sans-3-latin-600-normal.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Source Serif 4";src:url("fonts/literata-cyrillic.woff2") format("woff2");font-weight:400;font-style:normal;font-display:optional;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Source Serif 4";src:url("fonts/literata-latin.woff2") format("woff2");font-weight:400;font-style:normal;font-display:optional;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Source Serif 4";src:url("fonts/literata-cyrillic.woff2") format("woff2");font-weight:600;font-style:normal;font-display:optional;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Source Serif 4";src:url("fonts/literata-latin.woff2") format("woff2");font-weight:600;font-style:normal;font-display:optional;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Source Serif 4";src:url("fonts/literata-cyrillic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:optional;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Source Serif 4";src:url("fonts/literata-latin.woff2") format("woff2");font-weight:400;font-style:italic;font-display:optional;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Source Sans 3";src:url("fonts/source-sans-3-cyrillic.woff2") format("woff2");font-weight:400;font-style:normal;font-display:optional;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Source Sans 3";src:url("fonts/source-sans-3-latin.woff2") format("woff2");font-weight:400;font-style:normal;font-display:optional;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Source Sans 3";src:url("fonts/source-sans-3-cyrillic.woff2") format("woff2");font-weight:500;font-style:normal;font-display:optional;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Source Sans 3";src:url("fonts/source-sans-3-latin.woff2") format("woff2");font-weight:500;font-style:normal;font-display:optional;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Source Sans 3";src:url("fonts/source-sans-3-cyrillic.woff2") format("woff2");font-weight:600;font-style:normal;font-display:optional;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Source Sans 3";src:url("fonts/source-sans-3-latin.woff2") format("woff2");font-weight:600;font-style:normal;font-display:optional;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 
 :root{
   --forest:#0E2F23;
@@ -268,7 +268,6 @@ summary{cursor:pointer;font-weight:600}
   .brief-sheet{box-shadow:none;border:1px solid #ccc}
 }
 
-/* === TRACK A: CLS, SINGLE-ROW HEADER, WCAG AA, TAP TARGETS === */
 :root{--gold-text:#7A5E2E}
 .mast{min-height:84px;gap:18px}
 .brand{flex:0 1 auto;min-width:0}
@@ -605,4 +604,203 @@ summary{cursor:pointer;font-weight:600}
   .sfpp-status-dark article{border-right:0}
   .sfpp-advisor-fab{right:14px;bottom:14px;padding:10px 15px}
   .sfpp-advisor-panel{right:14px;left:14px;width:auto;bottom:76px}
+}
+
+
+/* === PREMIUM V3: EXECUTIVE PORTRAITS, INTERACTIVE INDUSTRY TREE, VOICE ADVISOR & CLS/MOBILE LOCK === */
+.sfpp-hero-grid{min-height:460px}
+.sfpp-folio-dark{min-height:360px}
+.sfpp-status-dark{min-height:84px}
+
+.leadership-section{background:linear-gradient(180deg,var(--parchment) 0%,var(--parchment-2) 100%)}
+.leadership-card{
+  display:grid;grid-template-columns:168px minmax(0,1fr);gap:22px;align-items:center;
+  padding:22px;background:#FFFDF9;
+  border:1px solid rgba(181,148,91,.36);border-radius:10px;
+  box-shadow:0 14px 36px rgba(10,36,27,.08);
+}
+.leadership-portrait-frame{
+  position:relative;padding:6px;border-radius:10px;
+  background:linear-gradient(145deg,#0B261C 0%,#163E2F 55%,#B5945B 100%);
+  box-shadow:0 12px 28px rgba(6,24,18,.22);
+}
+.leadership-portrait{
+  display:block;width:100%;height:auto;aspect-ratio:3/4;
+  object-fit:cover;object-position:center 15%;
+  border-radius:6px;border:1px solid rgba(232,206,150,.55);
+  background:#E8EFE8;
+}
+.contact-executive-card{
+  display:grid;grid-template-columns:128px minmax(0,1fr);gap:18px;align-items:center;
+}
+
+/* Interactive Botanical Industry Tree (Red Algae / Bioresource Motif) */
+.sfpp-tree-section{
+  position:relative;overflow:hidden;
+  padding:68px 0;
+  color:var(--sfpp-ink-dark);
+  background:
+    radial-gradient(640px 440px at 26% 52%,rgba(182,93,65,.20),transparent 65%),
+    radial-gradient(760px 480px at 84% 18%,rgba(232,206,150,.14),transparent 62%),
+    linear-gradient(160deg,#05130E 0%,#0A2319 52%,#0F3124 100%);
+  border-bottom:1px solid var(--sfpp-line-dark);
+}
+.sfpp-tree-section .kicker{color:var(--sfpp-gold-light)}
+.sfpp-tree-section h2{color:#FFFDF9}
+.sfpp-tree-section .section-head p{color:var(--sfpp-muted-dark)}
+
+.sfpp-tree-stage{
+  display:grid;grid-template-columns:minmax(0,1.12fr) minmax(320px,.88fr);
+  gap:28px;align-items:stretch;margin-top:28px;
+}
+.sfpp-tree-canvas{
+  position:relative;min-height:460px;border-radius:14px;overflow:hidden;
+  background:
+    radial-gradient(circle at 50% 62%,rgba(197,138,82,.16) 0%,rgba(6,24,18,.92) 72%);
+  border:1px solid rgba(232,206,150,.32);
+  box-shadow:0 24px 60px rgba(0,0,0,.38);
+  padding:16px;
+}
+.sfpp-tree-svg{
+  position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
+}
+.sfpp-tree-stem{
+  fill:none;stroke:url(#sfpp-algae-stem);stroke-width:6;stroke-linecap:round;
+  filter:drop-shadow(0 0 10px rgba(232,206,150,.34));
+}
+.sfpp-tree-shoots path{
+  fill:none;stroke:url(#sfpp-algae-branch);stroke-width:2.8;stroke-linecap:round;
+  opacity:.88;transition:opacity .25s ease,stroke-width .25s ease;
+}
+.sfpp-tree-shoots path.is-active{
+  stroke:#F1DA9F;stroke-width:4;opacity:1;
+  filter:drop-shadow(0 0 10px rgba(241,218,159,.55));
+}
+.sfpp-tree-ground{
+  fill:none;stroke:rgba(232,206,150,.36);stroke-width:2;stroke-linecap:round;
+}
+.sfpp-tree-caption{
+  position:absolute;left:18px;bottom:14px;z-index:2;
+  font-size:.82rem;color:var(--sfpp-muted-dark);margin:0;
+  background:rgba(5,19,14,.72);padding:6px 12px;border-radius:999px;
+  border:1px solid rgba(232,206,150,.22);
+}
+.sfpp-tree-nodes{position:relative;z-index:3;width:100%;height:100%;min-height:428px}
+.sfpp-tree-node{
+  position:absolute;display:inline-flex;align-items:center;gap:10px;
+  min-height:44px;padding:8px 14px;border-radius:999px;cursor:pointer;
+  background:rgba(6,24,18,.88);color:var(--sfpp-ink-dark);
+  border:1px solid rgba(232,206,150,.45);
+  font-family:var(--sans);font-size:.88rem;font-weight:600;line-height:1.2;
+  box-shadow:0 8px 22px rgba(0,0,0,.35);
+  transition:transform .2s var(--ease),background .2s ease,border-color .2s ease,box-shadow .2s ease;
+  transform:translate(-50%,-50%);
+}
+.sfpp-tree-node:hover,.sfpp-tree-node:focus-visible{
+  border-color:#F1DA9F;background:rgba(18,56,43,.96);color:#FFFDF9;
+  transform:translate(-50%,-50%) scale(1.04);outline:none;
+}
+.sfpp-tree-node.is-active{
+  background:var(--sfpp-gold-grad);color:var(--sfpp-obsidian);border-color:transparent;
+  box-shadow:0 0 0 4px rgba(232,206,150,.24),0 12px 28px rgba(197,162,101,.36);
+}
+.sfpp-tree-beacon{
+  width:10px;height:10px;border-radius:50%;flex:none;
+  background:#E8CE96;box-shadow:0 0 0 4px rgba(232,206,150,.25);
+}
+.sfpp-tree-node.is-active .sfpp-tree-beacon{
+  background:#061812;box-shadow:0 0 0 4px rgba(6,24,18,.22);
+}
+.sfpp-tree-node.n-0{left:73%;top:16%}
+.sfpp-tree-node.n-1{left:25%;top:27%}
+.sfpp-tree-node.n-2{left:76%;top:42%}
+.sfpp-tree-node.n-3{left:24%;top:57%}
+.sfpp-tree-node.n-4{left:74%;top:70%}
+.sfpp-tree-node.n-5{left:28%;top:82%}
+
+.sfpp-tree-detail{
+  display:flex;flex-direction:column;justify-content:space-between;gap:16px;
+  padding:28px;border-radius:14px;
+  background:linear-gradient(160deg,rgba(255,253,249,.07),rgba(6,24,18,.90));
+  border:1px solid rgba(232,206,150,.36);
+  box-shadow:0 24px 54px rgba(0,0,0,.35);
+}
+.sfpp-tree-detail h3{color:#FFFDF9;font-size:1.5rem;margin:.25rem 0 .65rem}
+.sfpp-tree-detail p{color:var(--sfpp-muted-dark);margin:0 0 1rem}
+.sfpp-tree-detail ul{margin:0 0 1.25rem;padding-left:1.2rem;display:grid;gap:8px;color:var(--sfpp-ink-dark)}
+.sfpp-tree-detail li::marker{color:var(--sfpp-gold-light)}
+.sfpp-tree-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
+
+/* Voice controls & external voice-assistant mount slot inside SFPP Advisor */
+.sfpp-advisor-head-actions{display:flex;align-items:center;gap:6px;flex:none}
+.sfpp-advisor-tts{
+  display:inline-flex;align-items:center;gap:5px;
+  min-height:36px;padding:4px 10px;border-radius:999px;cursor:pointer;
+  background:rgba(255,253,249,.08);color:var(--sfpp-gold-light);
+  border:1px solid rgba(232,206,150,.34);font-size:.76rem;font-weight:600;
+}
+.sfpp-advisor-tts[aria-pressed="true"]{
+  background:var(--sfpp-gold-grad);color:var(--sfpp-obsidian);border-color:transparent;
+}
+.sfpp-advisor-mic{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:44px;min-height:44px;padding:0 10px;border-radius:6px;cursor:pointer;
+  background:rgba(255,253,249,.08);color:var(--sfpp-gold-light);
+  border:1px solid rgba(232,206,150,.36);font-size:.95rem;flex:none;
+}
+.sfpp-advisor-mic.is-listening{
+  background:#B65D41;color:#FFFDF9;border-color:#F1DA9F;
+  box-shadow:0 0 0 3px rgba(241,218,159,.35);
+}
+.sfpp-advisor-voice-slot{
+  padding:10px 14px;background:rgba(232,206,150,.08);
+  border-bottom:1px solid var(--sfpp-line-dark);
+}
+.sfpp-advisor-voice-status{
+  padding:4px 14px 0;font-size:.78rem;color:var(--sfpp-gold-light);min-height:0;
+}
+
+@media (max-width:960px){
+  .sfpp-hero-grid,.sfpp-folio-dark,.sfpp-status-dark{min-height:auto}
+  .sfpp-tree-stage{grid-template-columns:1fr}
+  .sfpp-tree-canvas{min-height:auto;padding:18px 14px 20px}
+  .sfpp-tree-svg{opacity:.38}
+  .sfpp-tree-nodes{
+    min-height:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;
+    padding-bottom:16px;
+  }
+  .sfpp-tree-node{
+    position:static;transform:none;width:100%;justify-content:flex-start;
+    padding:10px 12px;font-size:.84rem;
+  }
+  .sfpp-tree-node:hover,.sfpp-tree-node:focus-visible{transform:none}
+  .sfpp-tree-caption{position:static;display:inline-block;margin-top:8px}
+}
+@media (max-width:768px){
+  .leadership-card,.contact-executive-card{grid-template-columns:112px minmax(0,1fr);gap:14px;padding:16px}
+  .sfpp-advisor-fab{
+    right:14px;bottom:14px;padding:0;width:52px;height:52px;
+    justify-content:center;border-radius:50%;
+    opacity:0;pointer-events:none;transform:translateY(14px);
+    transition:opacity .22s ease,transform .22s ease;
+  }
+  .sfpp-advisor-fab.is-visible-mobile{opacity:1;pointer-events:auto;transform:translateY(0)}
+  .sfpp-advisor-fab .sfpp-advisor-label{display:none}
+  .site-footer{padding-bottom:84px}
+}
+@media (max-width:480px){
+  .sfpp-tree-nodes{grid-template-columns:1fr}
+}
+
+.sfpp-tree-section .button.gold{
+  background:var(--sfpp-gold-grad);color:var(--sfpp-obsidian);border-color:transparent;
+  font-weight:700;box-shadow:0 10px 26px rgba(197,162,101,.28);
+}
+.sfpp-tree-section .button.gold:hover{filter:brightness(1.06);color:var(--sfpp-obsidian)}
+.sfpp-tree-section .button.ghost-dark{
+  background:rgba(255,253,249,.09);color:var(--sfpp-ink-dark);
+  border:1px solid rgba(232,206,150,.55);font-weight:600;
+}
+.sfpp-tree-section .button.ghost-dark:hover{
+  background:rgba(232,206,150,.20);color:var(--sfpp-gold-light);border-color:var(--sfpp-gold-light);
 }

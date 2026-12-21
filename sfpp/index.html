@@ -22,8 +22,8 @@
   <meta name="twitter:title" content="Ассоциация «СФПП» · Объединяем науку и производство">
   <meta name="twitter:description" content="Отраслевая ассоциация специализированных и функциональных пищевых продуктов. Россия и страны ЕАЭС: ТР ТС 021/2011, 022/2011, 027/2012, научная база РЭУ, ВГУИТ и РУДН.">
   <meta name="twitter:image" content="https://xn--o1aaem.com/assets/og-sfpp.png">
-  <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/source-sans-3-cyrillic-400-normal.woff2">
-  <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/source-serif-4-cyrillic-600-normal.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/source-sans-3-cyrillic.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/literata-cyrillic.woff2">
   <link rel="stylesheet" href="assets/site.css">
   <script type="application/ld+json">
 {
@@ -161,7 +161,7 @@
           <a class="button ghost-dark" href="assets/sfpp-buklet.pdf" download="СФПП-каталог-2027.pdf">Скачать каталог 2027</a>
           <button class="button ghost-dark" type="button" data-sfpp-advisor-open>Открыть советника</button>
         </div>
-        <p class="hero-links"><a href="#resources">НутриПротокол и сервисы</a><a href="#membership">Членство</a><a href="#leadership">Руководство</a><a href="science.html#council">Научно-экспертный совет</a></p>
+        <p class="hero-links"><a href="#resources">НутриПротокол и сервисы</a><a href="#membership">Членство</a><a href="#industry-tree">Дерево отрасли</a><a href="#leadership">Руководство</a><a href="science.html#council">Научно-экспертный совет</a></p>
       </div>
 
       <aside class="sfpp-folio-dark" aria-label="Ключевые направления Ассоциации">
@@ -181,6 +181,75 @@
         <article><b>ЕАЭС</b><p>Россия, Беларусь, Казахстан, Армения, Кыргызстан</p></article>
         <article><b>ТР ТС</b><p>021/2011 · 022/2011 · 027/2012</p></article>
         <article><b>Наука</b><p>РЭУ · ВГУИТ · РУДН · Научно-экспертный совет</p></article>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="sfpp-tree-section" id="industry-tree" aria-labelledby="tree-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Интерактивное дерево отрасли</p>
+          <h2 id="tree-heading">Архитектура направлений Ассоциации «СФПП»</h2>
+        </div>
+        <p>Выберите ветвь биоресурсного дерева — откроются ключевые задачи, научные и цифровые инструменты, а также профильные маршруты для предприятий пищевой индустрии.</p>
+      </div>
+      <div class="sfpp-tree-stage">
+        <div class="sfpp-tree-canvas">
+          <svg class="sfpp-tree-svg" viewBox="0 0 560 440" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="sfpp-algae-stem" x1="0" y1="1" x2="0.4" y2="0">
+                <stop offset="0%" stop-color="#8A4732"/>
+                <stop offset="48%" stop-color="#C99259"/>
+                <stop offset="100%" stop-color="#F1DA9F"/>
+              </linearGradient>
+              <linearGradient id="sfpp-algae-branch" x1="0" y1="1" x2="1" y2="0">
+                <stop offset="0%" stop-color="#B66346"/>
+                <stop offset="55%" stop-color="#D4AE6E"/>
+                <stop offset="100%" stop-color="#F5E4B7"/>
+              </linearGradient>
+            </defs>
+            <circle cx="280" cy="230" r="168" fill="none" stroke="rgba(232,206,150,0.09)" stroke-dasharray="4 7"/>
+            <circle cx="280" cy="230" r="112" fill="none" stroke="rgba(182,93,65,0.14)"/>
+            <path class="sfpp-tree-stem" d="M276 414 C284 382 256 360 262 324 C267 294 294 280 290 246 C286 212 264 196 271 164 C278 136 296 118 296 88 C296 58 282 38 294 14"/>
+            <g class="sfpp-tree-shoots">
+              <path data-tree-branch="nutriprotocol" class="is-active" d="M295 88 C322 86 352 76 382 64 C402 56 420 56 436 58 M362 72 C378 52 386 40 404 34"/>
+              <path data-tree-branch="nutridossier" d="M274 156 C236 150 218 130 196 118 C174 106 146 112 128 108 M194 118 C178 130 162 134 144 130"/>
+              <path data-tree-branch="neprostoeda" d="M282 192 C310 186 336 170 364 170 C392 170 416 172 444 182 M368 172 C384 152 406 152 422 144"/>
+              <path data-tree-branch="support" d="M266 268 C234 262 214 242 194 226 C172 208 148 214 126 212 M186 226 C168 238 152 246 132 244"/>
+              <path data-tree-branch="science" d="M290 256 C322 258 338 274 358 292 C380 312 406 310 434 304 M366 298 C382 282 396 274 416 272"/>
+              <path data-tree-branch="agenda" d="M264 334 C232 326 214 304 194 292 C172 278 148 286 128 292 M186 296 C166 312 152 320 132 318"/>
+            </g>
+            <path class="sfpp-tree-ground" d="M206 414 C244 402 308 402 346 414 M228 422 C258 416 300 416 324 422"/>
+          </svg>
+          <div class="sfpp-tree-nodes" role="tablist" aria-label="Ветви дерева отрасли СФПП">
+            <button type="button" class="sfpp-tree-node n-0 is-active" role="tab" aria-selected="true" data-tree-node="nutriprotocol"><span class="sfpp-tree-beacon" aria-hidden="true"></span><span>НутриПротокол</span></button>
+            <button type="button" class="sfpp-tree-node n-1" role="tab" aria-selected="false" data-tree-node="nutridossier"><span class="sfpp-tree-beacon" aria-hidden="true"></span><span>НутриДосье</span></button>
+            <button type="button" class="sfpp-tree-node n-2" role="tab" aria-selected="false" data-tree-node="neprostoeda"><span class="sfpp-tree-beacon" aria-hidden="true"></span><span>НеПростоЕда</span></button>
+            <button type="button" class="sfpp-tree-node n-3" role="tab" aria-selected="false" data-tree-node="support"><span class="sfpp-tree-beacon" aria-hidden="true"></span><span>Поддержка.Tech</span></button>
+            <button type="button" class="sfpp-tree-node n-4" role="tab" aria-selected="false" data-tree-node="science"><span class="sfpp-tree-beacon" aria-hidden="true"></span><span>Наука и стандарты</span></button>
+            <button type="button" class="sfpp-tree-node n-5" role="tab" aria-selected="false" data-tree-node="agenda"><span class="sfpp-tree-beacon" aria-hidden="true"></span><span>Повестка и членство</span></button>
+          </div>
+          <p class="sfpp-tree-caption">Ботанический мотив красной водоросли · биоресурсы функционального питания</p>
+        </div>
+
+        <aside class="sfpp-tree-detail" data-tree-detail aria-live="polite">
+          <div>
+            <p class="kicker" data-td-kicker>Флагманский научный маршрут</p>
+            <h3 data-td-title>НутриПротокол</h3>
+            <p data-td-desc>Единая методология научно-клинической оценки, сбора доказательной базы и подготовки документов для вывода специализированных и функциональных продуктов на рынок.</p>
+            <ul data-td-pts>
+              <li>Проверка соответствия заявляемых свойств требованиям ТР ТС 021/022/027 и ГОСТ</li>
+              <li>Поэтапная дорожная карта лабораторных и клинических испытаний</li>
+              <li>Депонированная редакция 1.0 (свидетельство РЦИС № 1021-436-243)</li>
+            </ul>
+          </div>
+          <div class="sfpp-tree-actions">
+            <a class="button gold" data-td-link href="nutriprotocol/">Открыть НутриПротокол</a>
+            <button type="button" class="button ghost-dark" data-td-ask="НутриПротокол">Спросить советника</button>
+          </div>
+        </aside>
       </div>
     </div>
   </section>
@@ -378,8 +447,8 @@
   <section class="section leadership-section" id="leadership"><div class="wrap">
     <p class="kicker">Структура Ассоциации</p><h2>Руководство</h2>
     <div class="leadership stack-lg">
-      <article class="card leadership-card"><img class="leadership-portrait" src="assets/igor-minin.jpg" alt="Игорь Витальевич Минин" width="900" height="1200" loading="lazy" decoding="async"><div><p class="kicker">Президент</p><h3>Игорь Витальевич Минин</h3><p>Представляет Ассоциацию, обеспечивает исполнение решений органов управления и ведёт работу с ключевыми партнёрами. Член Генерального совета «Деловой России».</p></div></article>
-      <article class="card leadership-card"><img class="leadership-portrait" src="assets/oleg-omelchenko.jpg" alt="Олег Михайлович Омельченко" width="900" height="1200" loading="lazy" decoding="async"><div><p class="kicker">Исполнительный вице-президент</p><h3>Олег Михайлович Омельченко</h3><p>Координирует стратегию, проекты, взаимодействие с органами власти, институтами развития, регионами и вузами.</p></div></article>
+      <article class="card leadership-card"><div class="leadership-portrait-frame"><img class="leadership-portrait" src="assets/igor-minin.jpg?v=20261221" alt="Игорь Витальевич Минин" width="900" height="1200" loading="eager" decoding="sync"></div><div><p class="kicker">Президент</p><h3>Игорь Витальевич Минин</h3><p>Представляет Ассоциацию, обеспечивает исполнение решений органов управления и ведёт работу с ключевыми партнёрами. Член Генерального совета «Деловой России».</p></div></article>
+      <article class="card leadership-card"><div class="leadership-portrait-frame"><img class="leadership-portrait" src="assets/oleg-omelchenko.jpg?v=20261221" alt="Олег Михайлович Омельченко" width="900" height="1200" loading="eager" decoding="sync"></div><div><p class="kicker">Исполнительный вице-президент</p><h3>Олег Михайлович Омельченко</h3><p>Координирует стратегию, отраслевые и цифровые проекты, взаимодействие с органами власти, институтами развития, регионами и профильными университетами.</p></div></article>
     </div>
     <p><a href="members.html#leadership">Структура и направления работы</a></p>
   </div></section>
