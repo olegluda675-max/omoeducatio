@@ -1,167 +1,516 @@
-(() => {
+(function(){
   "use strict";
 
-  const nav = document.getElementById("site-nav");
-  const toggle = document.querySelector(".menu-toggle");
-  if (toggle && nav) {
-    toggle.addEventListener("click", () => {
-      const open = toggle.getAttribute("aria-expanded") !== "true";
-      toggle.setAttribute("aria-expanded", String(open));
-      nav.classList.toggle("open", open);
+  // 1. Mobile menu
+  var menuBtn = document.querySelector("[data-menu-btn]");
+  var nav = document.querySelector("[data-nav]");
+  if(menuBtn && nav){
+    menuBtn.addEventListener("click", function(){
+      var open = nav.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
     });
-    nav.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        toggle.setAttribute("aria-expanded", "false");
+    nav.querySelectorAll("a").forEach(function(link){
+      link.addEventListener("click", function(){
         nav.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
       });
     });
   }
 
-  const sections = [...document.querySelectorAll("main section[id]")];
-  const navLinks = [...document.querySelectorAll(".nav a[href^='#']")];
-  const markNav = () => {
-    const y = window.scrollY + 110;
-    let current = sections[0]?.id;
-    for (const section of sections) {
-      if (section.offsetTop <= y) current = section.id;
+  // 2. Interactive B2B Task Selector
+  var b2bScenarios = {
+    launch: {
+      badges: ["НутриПротокол", "НутриДосье", "ТР ТС 021 / 022 / 027"],
+      title: "Вывод нового или функционального продукта в федеральные сети",
+      desc: "Выстраиваем доказательную базу от рецептуры и технологического паспорта до аргументов для категорийных менеджеров и экспертизы маркировки.",
+      items: [
+        "Сбор паспорта продукта и проверка стабильности заявленных свойств по конкретной версии рецептуры",
+        "Пятиэтапный маршрут «НутриПротокол»: от доклинического обзора до матрицы исследования и структурированного вывода",
+        "Снижение рисков претензий по этикетке и заявлениям о пищевой ценности в России и ЕАЭС"
+      ],
+      effectTitle: "Результат для предприятия",
+      effectText: "Ускорение согласования новинок с торговыми сетями и защищённая аргументация функциональных преимуществ продукции.",
+      primaryHref: "sfpp/nutriprotocol/",
+      primaryLabel: "Открыть НутриПротокол",
+      secondaryHref: "https://нутридосье.рф/",
+      secondaryLabel: "Открыть НутриДосье",
+      prefillType: "Короткий лицензионный договор",
+      prefillTopic: "Вывод функционального продукта в сети (НутриПротокол + НутриДосье)"
+    },
+    shelf: {
+      badges: ["НеПростоЕда", "НутриДосье", "Доверие на полке"],
+      title: "Прозрачность состава и доверие покупателя в точке продаж",
+      desc: "Превращаем сложные технологические преимущества рецептуры в понятную, проверяемую историю продукта для покупателей и партнёров.",
+      items: [
+        "Открытая карточка продукта на «НеПростоЕда» в дополнение к обязательной маркировке",
+        "Разграничение состава, производственных условий и доказанных потребительских свойств",
+        "Усиление отстройки бренда от конкурентов в категориях ЗОЖ, хлебопечения, молочной и специализированной продукции"
+      ],
+      effectTitle: "Результат для бренда",
+      effectText: "Рост доверия покупателей, прозрачная коммуникация преимуществ состава и дополнительный аргумент для дистрибьюторов.",
+      primaryHref: "https://непростоеда.рф/",
+      primaryLabel: "Открыть НеПростоЕда",
+      secondaryHref: "https://нутридосье.рф/",
+      secondaryLabel: "Посмотреть НутриДосье",
+      prefillType: "Короткий лицензионный договор",
+      prefillTopic: "Подключение продуктовой линейки к «НеПростоЕда» и «НутриДосье»"
+    },
+    grants: {
+      badges: ["Поддержка.Tech", "Меры господдержки", "Инвестпроекты"],
+      title: "Привлечение грантов, субсидий и проектного финансирования на модернизацию",
+      desc: "Помогаем оценить готовность производственного или R&D-проекта и системно подготовиться к диалогу с институтами развития.",
+      items: [
+        "Экспресс-диагностика проекта и подбор релевантных федеральных и региональных мер поддержки",
+        "Структурирование пакета аргументов для Минпромторга, институтов развития и банковских программ",
+        "Увязка технологической модернизации производства с повесткой биоэкономики и импортозамещения"
+      ],
+      effectTitle: "Результат для инвестпроекта",
+      effectText: "Чёткая дорожная карта подготовки заявки и экономия месяцев на поиске профильных программ финансирования.",
+      primaryHref: "https://поддержка.tech/",
+      primaryLabel: "Открыть Поддержка.Tech",
+      secondaryHref: "#inquiry",
+      secondaryLabel: "Запросить разбор проекта",
+      prefillType: "Стратегическая сессия / аудит производства",
+      prefillTopic: "Подготовка инвестпроекта к мерам государственной поддержки"
+    },
+    strategy: {
+      badges: ["Ассоциация «СФПП»", "РЭУ им. Г. В. Плеханова", "R&D и стратегия"],
+      title: "Научно-технологическое сопровождение и отраслевое позиционирование",
+      desc: "Соединяем управленческую практику пищевых холдингов, лабораторно-научную базу вузов и институциональную площадку Ассоциации «СФПП».",
+      items: [
+        "Стратегический аудит продуктового портфеля, рисков группы компаний и точек роста маржинальности",
+        "Организация R&D-кооперации с профильными кафедрами (РЭУ им. Г. В. Плеханова, ВГУИТ, РУДН) и Научно-экспертным советом",
+        "Участие в формировании отраслевых стандартов и диалоге с торговыми сетями и регуляторами"
+      ],
+      effectTitle: "Результат для собственников и руководства",
+      effectText: "Сильная отраслевая позиция, доступ к научной инфраструктуре и практические управленческие решения для роста бизнеса.",
+      primaryHref: "sfpp/",
+      primaryLabel: "Материалы Ассоциации «СФПП»",
+      secondaryHref: "#inquiry",
+      secondaryLabel: "Запросить стратегическую сессию",
+      prefillType: "Стратегическая сессия / аудит производства",
+      prefillTopic: "Стратегическая сессия и научно-технологическое сопровождение предприятия"
     }
-    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 8) {
-      current = sections[sections.length - 1]?.id || current;
-    }
-    navLinks.forEach((link) => {
-      link.setAttribute("aria-current", link.getAttribute("href") === `#${current}` ? "true" : "false");
+  };
+
+  var b2bTabs = document.querySelectorAll("[data-b2b-tab]");
+  var b2bStage = document.querySelector("[data-b2b-stage]");
+  function renderB2B(key){
+    var sc = b2bScenarios[key];
+    if(!sc || !b2bStage) return;
+    b2bTabs.forEach(function(btn){
+      btn.setAttribute("aria-selected", btn.getAttribute("data-b2b-tab") === key ? "true" : "false");
     });
-  };
-  window.addEventListener("scroll", markNav, { passive: true });
-  markNav();
+    var badgesEl = b2bStage.querySelector("[data-b2b-badges]");
+    var titleEl = b2bStage.querySelector("[data-b2b-title]");
+    var descEl = b2bStage.querySelector("[data-b2b-desc]");
+    var listEl = b2bStage.querySelector("[data-b2b-list]");
+    var effTitle = b2bStage.querySelector("[data-b2b-effect-title]");
+    var effText = b2bStage.querySelector("[data-b2b-effect-text]");
+    var priBtn = b2bStage.querySelector("[data-b2b-primary]");
+    var secBtn = b2bStage.querySelector("[data-b2b-secondary]");
+    var prefillBtn = b2bStage.querySelector("[data-b2b-prefill]");
 
-  const form = document.getElementById("inquiry-form");
-  if (!form) return;
+    if(badgesEl){
+      badgesEl.innerHTML = "";
+      sc.badges.forEach(function(b, idx){
+        var sp = document.createElement("span");
+        sp.className = idx === 0 ? "stack-badge gold-pill" : "stack-badge";
+        sp.textContent = b;
+        badgesEl.appendChild(sp);
+      });
+    }
+    if(titleEl) titleEl.textContent = sc.title;
+    if(descEl) descEl.textContent = sc.desc;
+    if(listEl){
+      listEl.innerHTML = "";
+      sc.items.forEach(function(it){
+        var li = document.createElement("li");
+        li.textContent = it;
+        listEl.appendChild(li);
+      });
+    }
+    if(effTitle) effTitle.textContent = sc.effectTitle;
+    if(effText) effText.textContent = sc.effectText;
+    if(priBtn){
+      priBtn.setAttribute("href", sc.primaryHref);
+      priBtn.textContent = sc.primaryLabel;
+      if(sc.primaryHref.indexOf("http") === 0){
+        priBtn.setAttribute("target","_blank");
+        priBtn.setAttribute("rel","noopener noreferrer");
+      } else {
+        priBtn.removeAttribute("target");
+        priBtn.removeAttribute("rel");
+      }
+    }
+    if(secBtn){
+      secBtn.setAttribute("href", sc.secondaryHref);
+      secBtn.textContent = sc.secondaryLabel;
+      if(sc.secondaryHref.indexOf("http") === 0){
+        secBtn.setAttribute("target","_blank");
+        secBtn.setAttribute("rel","noopener noreferrer");
+      } else {
+        secBtn.removeAttribute("target");
+        secBtn.removeAttribute("rel");
+      }
+    }
+    if(prefillBtn){
+      prefillBtn.setAttribute("data-prefill-type", sc.prefillType);
+      prefillBtn.setAttribute("data-prefill-topic", sc.prefillTopic);
+    }
+  }
+  b2bTabs.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      renderB2B(btn.getAttribute("data-b2b-tab"));
+    });
+  });
 
-  const typeLabels = {
-    speaking: "Приглашение к выступлению",
-    council: "Экспертный совет / отраслевая экспертиза",
-    research: "Научное или образовательное сотрудничество",
-    license: "Короткий лицензионный договор на цифровые сервисы",
-  };
-  const audienceLabels = {
-    company: "Компания пищевой промышленности или FMCG",
-    university: "Университет или научная организация",
-    association: "Отраслевое объединение или институт развития",
-    media: "СМИ или организатор мероприятия",
-    other: "Иной профессиональный контекст",
-  };
-  const formatLabels = {
-    online: "Онлайн",
-    offline: "Очно",
-    hybrid: "Смешанный формат",
-    written: "Письменная экспертная позиция",
-    discuss: "Формат нужно согласовать",
-  };
-  const serviceLabels = {
-    nutridossier: "НутриДосье",
-    neprostoeda: "НеПростоЕда",
-    support: "Поддержка.Tech",
-    bundle: "Комплект цифровых сервисов",
+  // 3. Interactive SVG Ecosystem Diagram
+  var ecoData = {
+    nutriprotocol: {
+      kicker: "Флагманский R&D-модуль",
+      title: "НутриПротокол",
+      desc: "Пятиэтапный научно-технологический и клинический маршрут доказательства свойств пищевого продукта — от паспорта рецептуры до структурированного вывода.",
+      pts: [
+        "Фиксация версии рецептуры, заявленного свойства и имеющихся материалов",
+        "Оценка достаточности доклинической базы и формирование матрицы исследования",
+        "Прозрачная архитектура доказательности для R&D, торговых сетей и научного совета"
+      ],
+      href: "sfpp/nutriprotocol/",
+      cta: "Открыть НутриПротокол"
+    },
+    nutridossier: {
+      kicker: "Проверка версии продукта",
+      title: "НутриДосье",
+      desc: "Структурированная проверка состава, технологических условий производства и доказательной базы конкретной партии или версии продукта.",
+      pts: [
+        "Разграничение состава, стабильности функционального свойства и заявлений о пользе",
+        "Готовая основа для формирования паспорта в «НутриПротоколе»",
+        "Удобный формат взаимодействия производителя, технолога и закупщика сети"
+      ],
+      href: "https://нутридосье.рф/",
+      cta: "Перейти на нутридосье.рф"
+    },
+    neprostoeda: {
+      kicker: "Доверие на полке",
+      title: "НеПростоЕда",
+      desc: "Открытый публичный ресурс о продуктах и доказательности заявлений на упаковке для конечных покупателей и партнёров.",
+      pts: [
+        "Понятная витрина проверенных свойств продукта для осознанного покупателя",
+        "Органично дополняет государственную маркировку «Честный ЗНАК»",
+        "Усиливает лояльность к брендам специализированного и функционального питания"
+      ],
+      href: "https://непростоеда.рф/",
+      cta: "Перейти на непростоеда.рф"
+    },
+    support: {
+      kicker: "Инвестиции и господдержка",
+      title: "Поддержка.Tech",
+      desc: "Навигатор мер государственной поддержки и самодиагностика готовности инвестиционных и R&D-проектов пищевой индустрии.",
+      pts: [
+        "Структурирование параметров проекта для федеральных и региональных программ",
+        "Подготовка к переговорам с институтами развития и отраслевыми фондами",
+        "Оценка узких мест до подачи официальной заявки"
+      ],
+      href: "https://поддержка.tech/",
+      cta: "Перейти на поддержка.tech"
+    },
+    sfpp: {
+      kicker: "Отраслевой контур",
+      title: "Ассоциация «СФПП»",
+      desc: "Объединение разработчиков, производителей и дистрибьюторов специализированных и функциональных пищевых продуктов в России и ЕАЭС.",
+      pts: [
+        "Согласованная позиция отрасли для торговых сетей и органов власти (B2B / B2G)",
+        "Научная кооперация с РЭУ им. Г. В. Плеханова, ВГУИТ, РУДН и НЭС",
+        "Актуальный каталог возможностей Ассоциации на 2027 год"
+      ],
+      href: "sfpp/",
+      cta: "Открыть раздел СФПП"
+    }
   };
 
-  const fields = {
-    type: form.elements.namedItem("inquiry-type"),
-    audience: form.elements.namedItem("inquiry-audience"),
-    format: form.elements.namedItem("inquiry-format"),
-    service: form.elements.namedItem("inquiry-service"),
-    topic: form.elements.namedItem("inquiry-topic"),
-    notes: form.elements.namedItem("inquiry-notes"),
-  };
-  const serviceWrap = document.getElementById("license-service");
-  const output = document.getElementById("brief-text");
-  const status = document.getElementById("brief-status");
-  const printRoot = document.getElementById("print-brief");
+  var ecoNodes = document.querySelectorAll("[data-eco-node]");
+  var ecoPanel = document.querySelector("[data-eco-detail]");
+  function renderEco(key){
+    var item = ecoData[key];
+    if(!item || !ecoPanel) return;
+    ecoNodes.forEach(function(n){
+      n.classList.toggle("is-active", n.getAttribute("data-eco-node") === key);
+    });
+    var k = ecoPanel.querySelector("[data-eco-kicker]");
+    var t = ecoPanel.querySelector("[data-eco-title]");
+    var d = ecoPanel.querySelector("[data-eco-desc]");
+    var pts = ecoPanel.querySelector("[data-eco-pts]");
+    var link = ecoPanel.querySelector("[data-eco-link]");
+    if(k) k.textContent = item.kicker;
+    if(t) t.textContent = item.title;
+    if(d) d.textContent = item.desc;
+    if(pts){
+      pts.innerHTML = "";
+      item.pts.forEach(function(p){
+        var li = document.createElement("li");
+        li.textContent = p;
+        pts.appendChild(li);
+      });
+    }
+    if(link){
+      link.setAttribute("href", item.href);
+      link.textContent = item.cta;
+      if(item.href.indexOf("http") === 0){
+        link.setAttribute("target","_blank");
+        link.setAttribute("rel","noopener noreferrer");
+      } else {
+        link.removeAttribute("target");
+        link.removeAttribute("rel");
+      }
+    }
+  }
+  ecoNodes.forEach(function(n){
+    n.addEventListener("click", function(){ renderEco(n.getAttribute("data-eco-node")); });
+    n.addEventListener("keydown", function(ev){
+      if(ev.key === "Enter" || ev.key === " "){
+        ev.preventDefault();
+        renderEco(n.getAttribute("data-eco-node"));
+      }
+    });
+  });
 
-  const selectedServices = () =>
-    [...form.querySelectorAll("input[name='inquiry-service']:checked")].map((el) => serviceLabels[el.value] || el.value);
+  // 4. B2B Brief Builder
+  var form = document.querySelector("[data-brief-form]");
+  var preview = document.querySelector("[data-brief-preview]");
+  var statusEl = document.querySelector("[data-brief-status]");
+  var mailBtn = document.querySelector("[data-brief-mail]");
 
-  const syncLicense = () => {
-    const isLicense = fields.type.value === "license";
-    serviceWrap.hidden = !isLicense;
-  };
+  function buildBrief(){
+    if(!form || !preview) return "";
+    var type = (form.querySelector("[name='type']") || {}).value || "";
+    var ctx = (form.querySelector("[name='context']") || {}).value || "";
+    var topic = ((form.querySelector("[name='topic']") || {}).value || "").trim();
+    var notes = ((form.querySelector("[name='notes']") || {}).value || "").trim();
+    var services = Array.prototype.slice.call(form.querySelectorAll("[name='service']:checked")).map(function(i){ return i.value; });
 
-  const buildBrief = () => {
-    const type = typeLabels[fields.type.value] || "Профессиональное обращение";
-    const audience = audienceLabels[fields.audience.value] || "Не указан";
-    const format = formatLabels[fields.format.value] || "Не указан";
-    const topic = (fields.topic.value || "").trim() || "Тема будет уточнена в переписке.";
-    const notes = (fields.notes.value || "").trim();
-    const services = selectedServices();
-    const lines = [
-      "БРИФ ПРОФЕССИОНАЛЬНОГО ОБРАЩЕНИЯ",
-      "Олег Михайлович Омельченко",
-      "Персональный сайт: https://omoeducation.online/",
+    var lines = [
+      "Запрос с сайта omoeducation.online",
       "",
-      `Тип обращения: ${type}`,
-      `Контекст: ${audience}`,
-      `Предпочтительный формат: ${format}`,
+      "Направление обращения: " + type,
+      "Профиль организации: " + ctx
     ];
-    if (fields.type.value === "license") {
-      lines.push(`Цифровые сервисы: ${services.length ? services.join(", ") : "состав будет уточнён"}`);
-      lines.push("Основание: короткий лицензионный договор на личные объекты интеллектуальной собственности.");
-      lines.push("Сервисы используются добровольно и не заменяют государственные реестры и процедуры: ФСА, Честный ЗНАК, ТР ТС.");
+    if(services.length) lines.push("Интересующие сервисы: " + services.join(", "));
+    if(topic) lines.push("Задача предприятия: " + topic);
+    if(notes) lines.push("Комментарий: " + notes);
+    lines.push("", "Контакт для ответа (заполняется в письме): ");
+
+    var text = lines.join("\n");
+    preview.textContent = text;
+    if(mailBtn){
+      var subj = encodeURIComponent("B2B-запрос: " + type);
+      var body = encodeURIComponent(text);
+      mailBtn.setAttribute("href", "mailto:omosfpp@outlook.com?subject=" + subj + "&body=" + body);
     }
-    lines.push("", "Тема / задача:", topic);
-    if (notes) lines.push("", "Дополнительные сведения:", notes);
-    lines.push(
-      "",
-      "Контакты для ответа указываются отправителем в собственном письме.",
-      "Бриф подготовлен на сайте omoeducation.online."
-    );
-    return lines.join("\n");
-  };
+    return text;
+  }
 
-  const render = () => {
-    syncLicense();
-    const text = buildBrief();
-    output.value = text;
-    if (printRoot) printRoot.textContent = text;
-    const mailto = document.getElementById("brief-mailto");
-    if (mailto) {
-      const subject = encodeURIComponent(`Обращение: ${typeLabels[fields.type.value] || "сотрудничество"}`);
-      mailto.href = `mailto:omosfpp@outlook.com?subject=${subject}&body=${encodeURIComponent(text)}`;
-    }
-  };
+  if(form){
+    form.addEventListener("input", buildBrief);
+    form.addEventListener("change", buildBrief);
+    buildBrief();
+  }
 
-  form.addEventListener("input", render);
-  form.addEventListener("change", render);
-  form.addEventListener("submit", (event) => event.preventDefault());
-  render();
-
-  const setStatus = (message) => {
-    status.textContent = message;
-  };
-
-  document.getElementById("brief-copy")?.addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(output.value);
-      setStatus("Текст брифа скопирован. Его можно вставить в письмо.");
-    } catch {
-      output.focus();
-      output.select();
-      setStatus("Скопируйте текст брифа вручную.");
-    }
+  document.querySelectorAll("[data-b2b-prefill]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      if(!form) return;
+      var tSel = form.querySelector("[name='type']");
+      var topicInp = form.querySelector("[name='topic']");
+      var pt = btn.getAttribute("data-prefill-type");
+      var ptop = btn.getAttribute("data-prefill-topic");
+      if(tSel && pt) tSel.value = pt;
+      if(topicInp && ptop) topicInp.value = ptop;
+      buildBrief();
+      var target = document.getElementById("inquiry");
+      if(target) target.scrollIntoView({behavior:"smooth"});
+    });
   });
 
-  document.getElementById("brief-download")?.addEventListener("click", () => {
-    const blob = new Blob(["\uFEFF" + output.value], { type: "text/plain;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "brief-omelchenko.txt";
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-    setStatus("Текстовый бриф сохранён.");
+  var copyBtn = document.querySelector("[data-brief-copy]");
+  if(copyBtn){
+    copyBtn.addEventListener("click", function(){
+      var txt = buildBrief();
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(function(){
+          if(statusEl) statusEl.textContent = "Текст запроса скопирован в буфер обмена.";
+        });
+      }
+    });
+  }
+  var dlBtn = document.querySelector("[data-brief-download]");
+  if(dlBtn){
+    dlBtn.addEventListener("click", function(){
+      var txt = buildBrief();
+      var blob = new Blob([txt], {type:"text/plain;charset=utf-8"});
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url; a.download = "b2b-zapros-omoeducation.txt";
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+      if(statusEl) statusEl.textContent = "Файл запроса сохранён.";
+    });
+  }
+  var printBtn = document.querySelector("[data-brief-print]");
+  if(printBtn){
+    printBtn.addEventListener("click", function(){ window.print(); });
+  }
+
+  // 5. Built-in Digital Advisor Bot
+  var fab = document.querySelector("[data-advisor-open]");
+  var panel = document.querySelector("[data-advisor-panel]");
+  var closeBtn = document.querySelector("[data-advisor-close]");
+  var feed = document.querySelector("[data-advisor-feed]");
+  var advForm = document.querySelector("[data-advisor-form]");
+  var advInput = document.querySelector("[data-advisor-input]");
+
+  function addAdvisorMsg(role, text, links){
+    if(!feed) return;
+    var div = document.createElement("div");
+    div.className = "advisor-msg " + role;
+    var p = document.createElement("div");
+    p.textContent = text;
+    div.appendChild(p);
+    if(links && links.length){
+      var act = document.createElement("div");
+      act.className = "advisor-msg-actions";
+      links.forEach(function(l){
+        var a = document.createElement("a");
+        a.href = l.href;
+        a.textContent = l.label;
+        if(l.href.indexOf("http") === 0){
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+        }
+        act.appendChild(a);
+      });
+      div.appendChild(act);
+    }
+    feed.appendChild(div);
+    feed.scrollTop = feed.scrollHeight;
+  }
+
+  function resolveAdvisor(q){
+    var s = (q || "").toLowerCase();
+    if(s.indexOf("протокол") > -1 || s.indexOf("клинич") > -1 || s.indexOf("исследован") > -1){
+      return {
+        text: "«НутриПротокол» выстраивает пять этапов доказательства свойств продукта: паспорт рецептуры, оценку доклинической базы, матрицу исследования, проверку данных и структурированный вывод. Помогает R&D-командам и при переговорах с торговыми сетями.",
+        links: [
+          {label:"Открыть НутриПротокол", href:"sfpp/nutriprotocol/"},
+          {label:"Запросить лицензию", href:"mailto:omosfpp@outlook.com?subject=" + encodeURIComponent("Запрос по НутриПротоколу")}
+        ]
+      };
+    }
+    if(s.indexOf("досье") > -1 || s.indexOf("состав") > -1 || s.indexOf("рецептур") > -1 || s.indexOf("хлеб") > -1 || s.indexOf("функционал") > -1 || s.indexOf("сети") > -1 || s.indexOf("ритейл") > -1){
+      return {
+        text: "Для вывода функционального продукта в торговые сети оптимальна связка «НутриДосье» + «НутриПротокол»: фиксируем состав и стабильность свойства конкретной версии продукта, а затем выстраиваем доказательную базу для закупщиков и маркировки по ТР ТС.",
+        links: [
+          {label:"Открыть НутриДосье", href:"https://нутридосье.рф/"},
+          {label:"Открыть НутриПротокол", href:"sfpp/nutriprotocol/"},
+          {label:"Написать О. М. Омельченко", href:"mailto:omosfpp@outlook.com?subject=" + encodeURIComponent("Вывод продукта в сети")}
+        ]
+      };
+    }
+    if(s.indexOf("непростоеда") > -1 || s.indexOf("полк") > -1 || s.indexOf("покупател") > -1){
+      return {
+        text: "«НеПростоЕда» — открытый сервис прозрачности и доверия на полке. Помогает покупателю проверить аргументацию состава и усиливает доверие к бренду в дополнение к системе «Честный ЗНАК».",
+        links: [
+          {label:"Открыть НеПростоЕда", href:"https://непростоеда.рф/"},
+          {label:"Обсудить подключение", href:"mailto:omosfpp@outlook.com?subject=" + encodeURIComponent("Подключение к НеПростоЕда")}
+        ]
+      };
+    }
+    if(s.indexOf("поддержк") > -1 || s.indexOf("грант") > -1 || s.indexOf("субсид") > -1 || s.indexOf("инвест") > -1 || s.indexOf("модерниз") > -1){
+      return {
+        text: "Сервис «Поддержка.Tech» помогает оценить готовность производственного проекта, подобрать федеральные и региональные меры господдержки и подготовить аргументацию для институтов развития.",
+        links: [
+          {label:"Открыть Поддержка.Tech", href:"https://поддержка.tech/"},
+          {label:"Запросить разбор проекта", href:"mailto:omosfpp@outlook.com?subject=" + encodeURIComponent("Меры господдержки для производства")}
+        ]
+      };
+    }
+    if(s.indexOf("лиценз") > -1 || s.indexOf("договор") > -1 || s.indexOf("цен") > -1 || s.indexOf("стоимост") > -1 || s.indexOf("рцис") > -1){
+      return {
+        text: "Цифровые сервисы «НутриПротокол», «НутриДосье», «НеПростоЕда» и «Поддержка.Tech» депонированы в Сети РЦИС.РФ и доступны для коммерческого внедрения по короткому лицензионному договору. Условия согласуются под масштаб продуктовой линейки предприятия.",
+        links: [
+          {label:"Перейти к форме запроса", href:"#inquiry"},
+          {label:"Запросить условия лицензии", href:"mailto:omosfpp@outlook.com?subject=" + encodeURIComponent("Короткий лицензионный договор")}
+        ]
+      };
+    }
+    if(s.indexOf("членств") > -1 || s.indexOf("сфпп") > -1 || s.indexOf("ассоциац") > -1 || s.indexOf("вступ") > -1){
+      return {
+        text: "По вопросам членства, партнёрства и каталога Ассоциации «СФПП» на 2027 год можно перейти в раздел материалов Ассоциации или направить обращение на официальную почту sfpp@sfpp.ru.",
+        links: [
+          {label:"Материалы СФПП", href:"sfpp/"},
+          {label:"Написать в СФПП", href:"mailto:sfpp@sfpp.ru?subject=" + encodeURIComponent("Членство и партнёрство в Ассоциации СФПП")}
+        ]
+      };
+    }
+    if(s.indexOf("контакт") > -1 || s.indexOf("почт") > -1 || s.indexOf("связ") > -1 || s.indexOf("телеграм") > -1 || s.indexOf("аудит") > -1 || s.indexOf("сесси") > -1 || s.indexOf("выступл") > -1){
+      return {
+        text: "Для прямых B2B-заявок, стратегических сессий, аудита и лицензирования сервисов — omosfpp@outlook.com или Telegram @omo_education. Для официальных обращений в Ассоциацию «СФПП» — sfpp@sfpp.ru.",
+        links: [
+          {label:"Написать omosfpp@outlook.com", href:"mailto:omosfpp@outlook.com?subject=" + encodeURIComponent("Обращение с сайта omoeducation.online")},
+          {label:"Telegram @omo_education", href:"https://t.me/omo_education"}
+        ]
+      };
+    }
+    return {
+      text: "Могу подобрать решение под задачу вашего пищевого предприятия: «НутриПротокол» для доказательности рецептур, «НутриДосье» для проверки версии продукта, «НеПростоЕда» для доверия на полке, «Поддержка.Tech» для мер господдержки или стратегическую сессию. Выберите тему ниже или опишите задачу.",
+      links: [
+        {label:"НутриПротокол", href:"sfpp/nutriprotocol/"},
+        {label:"Подготовить запрос", href:"#inquiry"}
+      ]
+    };
+  }
+
+  function openAdvisor(){
+    if(!panel) return;
+    panel.hidden = false;
+    if(fab) fab.setAttribute("aria-expanded","true");
+    if(advInput) advInput.focus();
+  }
+  function closeAdvisor(){
+    if(!panel) return;
+    panel.hidden = true;
+    if(fab) fab.setAttribute("aria-expanded","false");
+  }
+
+  document.querySelectorAll("[data-advisor-open]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      if(panel && !panel.hidden && btn === fab) closeAdvisor();
+      else openAdvisor();
+    });
+  });
+  if(closeBtn) closeBtn.addEventListener("click", closeAdvisor);
+
+  document.querySelectorAll("[data-advisor-chip]").forEach(function(chip){
+    chip.addEventListener("click", function(){
+      var text = chip.getAttribute("data-advisor-chip") || chip.textContent;
+      addAdvisorMsg("user", text);
+      var ans = resolveAdvisor(text);
+      addAdvisorMsg("bot", ans.text, ans.links);
+    });
   });
 
-  document.getElementById("brief-print")?.addEventListener("click", () => {
-    window.print();
-    setStatus("Откроется диалог печати. В нём можно сохранить PDF.");
-  });
+  if(advForm && advInput){
+    advForm.addEventListener("submit", function(ev){
+      ev.preventDefault();
+      var val = advInput.value.trim();
+      if(!val) return;
+      addAdvisorMsg("user", val);
+      advInput.value = "";
+      var ans = resolveAdvisor(val);
+      addAdvisorMsg("bot", ans.text, ans.links);
+    });
+  }
+
+  // Initialize default states
+  renderB2B("launch");
+  renderEco("nutriprotocol");
 })();
