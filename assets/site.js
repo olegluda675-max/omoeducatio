@@ -623,4 +623,111 @@
   // Initialize default states
   renderB2B("launch");
   renderEco("nutriprotocol");
+
+  // --- Author Telegram Column & Ecosystem Chronicle Feed ---
+  var feedGrid = document.querySelector("[data-feed-grid]");
+  var feedTabs = Array.prototype.slice.call(document.querySelectorAll("[data-feed-filter]"));
+  var feedUpdatedEl = document.querySelector("[data-feed-updated-label]");
+  var currentFeedFilter = "all";
+
+  function applyFeedFilter(filter){
+    currentFeedFilter = filter || "all";
+    feedTabs.forEach(function(tab){
+      var active = tab.getAttribute("data-feed-filter") === currentFeedFilter;
+      tab.classList.toggle("is-active", active);
+      tab.setAttribute("aria-selected", active ? "true" : "false");
+    });
+    if(!feedGrid) return;
+    var cards = feedGrid.querySelectorAll("[data-feed-item]");
+    cards.forEach(function(card){
+      var cat = card.getAttribute("data-feed-cat");
+      var show = currentFeedFilter === "all" || cat === currentFeedFilter;
+      card.hidden = !show;
+    });
+  }
+
+  feedTabs.forEach(function(tab){
+    tab.addEventListener("click", function(){
+      applyFeedFilter(tab.getAttribute("data-feed-filter") || "all");
+    });
+  });
+
+  function createFeedCard(item){
+    var art = document.createElement("article");
+    var isTg = item.category === "telegram";
+    art.className = "feed-card" + (item.featured ? " feed-card-featured" : "") + (isTg ? " is-telegram" : " is-integration");
+    art.setAttribute("data-feed-item", "");
+    art.setAttribute("data-feed-cat", item.category || "integration");
+    art.setAttribute("data-feed-id", item.id || "");
+
+    var meta = document.createElement("div");
+    meta.className = "feed-card-meta";
+    var tag = document.createElement("span");
+    tag.className = "feed-tag";
+    tag.textContent = item.tag || "";
+    var tm = document.createElement("time");
+    tm.setAttribute("datetime", item.date || "");
+    tm.textContent = item.date_label || item.date || "";
+    meta.appendChild(tag);
+    meta.appendChild(tm);
+
+    var h3 = document.createElement("h3");
+    h3.textContent = item.title || "";
+    var p = document.createElement("p");
+    p.textContent = item.summary || "";
+
+    var foot = document.createElement("div");
+    foot.className = "feed-card-foot";
+    var a = document.createElement("a");
+    a.className = "feed-link";
+    a.href = item.url || "#top";
+    if(/^https?:\/\//i.test(a.getAttribute("href") || "") || /\.pdf$/i.test(a.getAttribute("href") || "")){
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+    }
+    a.textContent = (item.cta || "Подробнее") + " →";
+    foot.appendChild(a);
+
+    art.appendChild(meta);
+    art.appendChild(h3);
+    art.appendChild(p);
+    art.appendChild(foot);
+    return art;
+  }
+
+  function syncFeedFromFile(){
+    if(!feedGrid || typeof fetch !== "function") return;
+    fetch("assets/feed.json", { cache: "no-cache" })
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(data){
+        if(!data || !Array.isArray(data.items) || !data.items.length) return;
+        var existingIds = Array.prototype.slice.call(feedGrid.querySelectorAll("[data-feed-item]")).map(function(el){
+          return el.getAttribute("data-feed-id");
+        }).join(",");
+        var incomingIds = data.items.map(function(it){ return it.id; }).join(",");
+        if(feedUpdatedEl && data.updated_label){
+          feedUpdatedEl.textContent = data.updated_label;
+        }
+        var countAll = data.items.length;
+        var countTg = data.items.filter(function(it){ return it.category === "telegram"; }).length;
+        var countInt = data.items.filter(function(it){ return it.category === "integration"; }).length;
+        var elAll = document.querySelector('[data-feed-count="all"]');
+        var elTg = document.querySelector('[data-feed-count="telegram"]');
+        var elInt = document.querySelector('[data-feed-count="integration"]');
+        if(elAll) elAll.textContent = String(countAll);
+        if(elTg) elTg.textContent = String(countTg);
+        if(elInt) elInt.textContent = String(countInt);
+        if(existingIds !== incomingIds){
+          feedGrid.innerHTML = "";
+          data.items.forEach(function(item){
+            feedGrid.appendChild(createFeedCard(item));
+          });
+          applyFeedFilter(currentFeedFilter);
+        }
+      })
+      .catch(function(){ /* static fallback already rendered */ });
+  }
+
+  syncFeedFromFile();
+
 })();
