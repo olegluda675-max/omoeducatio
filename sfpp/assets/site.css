@@ -910,3 +910,32 @@ summary{cursor:pointer;font-weight:600}
   .nb-tab{flex:1 1 calc(50% - 8px);justify-content:center;text-align:center}
   .nb-bottom .nb-btn{width:100%}
 }
+
+/* === Правовая информация: подвал и правовые страницы === */
+.legal-foot{margin-top:26px;padding-top:20px;border-top:1px solid rgba(181,148,91,.28)}
+.legal-foot>h2{font-size:1.05rem;letter-spacing:.04em;margin-bottom:14px}
+.legal-foot-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 28px}
+.legal-foot h3{color:#E8CE96;font-family:var(--sans);font-size:.82rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin:0 0 6px}
+.legal-foot p{margin:0 0 4px;font-size:.84rem;line-height:1.55;color:#CFC7B6}
+.legal-foot a{font-size:.86rem}
+.legal-foot .legal-foot-req{margin-top:14px;font-size:.8rem;color:#B7AF9E}
+.legal-updated{margin-top:10px;font-size:.88rem;color:var(--muted)}
+.legal-toc{display:flex;flex-direction:column;gap:2px;margin-top:8px}
+.legal-toc a{display:inline-flex;align-items:center;min-height:32px;text-decoration:none;font-size:.92rem}
+.legal-toc a:hover{text-decoration:underline}
+.legal-body{max-width:860px}
+.legal-sec{padding:22px 0;border-top:1px solid var(--line);scroll-margin-top:110px}
+.legal-sec:first-child{border-top:0;padding-top:0}
+.legal-sec h2{font-size:1.45rem;margin-bottom:12px}
+.legal-sec p,.legal-body li,.legal-body>p{line-height:1.7}
+.legal-sec ul,.legal-body ul{padding-left:20px;margin:10px 0 14px}
+.legal-sec li,.legal-body li{margin:0 0 8px}
+.legal-consent{margin-top:8px;padding:24px 26px;border:1px solid var(--line);border-left:3px solid var(--gold);background:linear-gradient(180deg,#fffdf8,var(--parchment-2))}
+.legal-links{margin-top:18px}
+.req-list{display:grid;grid-template-columns:minmax(200px,280px) 1fr;gap:0;margin:18px 0;border-top:1px solid var(--line)}
+.req-list dt,.req-list dd{margin:0;padding:12px 0;border-bottom:1px solid var(--line);line-height:1.55}
+.req-list dt{color:var(--muted);padding-right:18px}
+#requisites,#governance,#membership,#disclosure,#platform-status{scroll-margin-top:110px}
+.legal-subnote{margin-top:22px;font-size:.86rem;color:var(--muted)}
+@media (max-width:900px){.legal-foot-grid{grid-template-columns:1fr;gap:16px}}
+@media (max-width:640px){.req-list{grid-template-columns:1fr}.req-list dt{padding-bottom:2px;border-bottom:0}.req-list dd{padding-top:0}.legal-consent{padding:18px 16px}}
