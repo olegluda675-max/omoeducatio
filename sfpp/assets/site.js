@@ -806,3 +806,106 @@ headerNav();
   }
   initSfppAdvisor();
 })();
+
+/* === News blog filters & sync from assets/news-feed.json === */
+(function(){
+  var root = document.querySelector("[data-news-blog]");
+  if(!root) return;
+  var grid = root.querySelector("[data-nb-grid]");
+  var tabs = Array.prototype.slice.call(root.querySelectorAll("[data-nb-filter]"));
+  var empty = root.querySelector("[data-nb-empty]");
+  var updatedEl = root.querySelector("[data-nb-updated-label]");
+  var RUBRICS = ["all","rbc","telegram","editorial","column"];
+  var current = "all";
+
+  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]; }); }
+
+  function apply(filter){
+    current = RUBRICS.indexOf(filter) >= 0 ? filter : "all";
+    tabs.forEach(function(t){
+      var on = t.getAttribute("data-nb-filter") === current;
+      t.classList.toggle("is-active", on);
+      t.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    var shown = 0;
+    if(grid){
+      Array.prototype.forEach.call(grid.querySelectorAll("[data-nb-item]"), function(card){
+        var ok = current === "all" || card.getAttribute("data-nb-cat") === current;
+        card.hidden = !ok;
+        if(ok) shown++;
+      });
+    }
+    if(empty) empty.hidden = shown !== 0;
+  }
+
+  tabs.forEach(function(t){
+    t.addEventListener("click", function(){ apply(t.getAttribute("data-nb-filter") || "all"); });
+    t.addEventListener("keydown", function(e){
+      if(e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      var i = tabs.indexOf(t);
+      var n = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+      n.focus(); apply(n.getAttribute("data-nb-filter") || "all");
+    });
+  });
+
+  function cardHtml(it){
+    var cat = RUBRICS.indexOf(it.category) > 0 ? it.category : "editorial";
+    var sub = "";
+    if(it.links && it.links.length){
+      sub = '<ul class="nb-sub" aria-label="Материалы выпуска">' + it.links.map(function(l){
+        return '<li><a href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer">' + esc(l.label) + '</a></li>';
+      }).join("") + '</ul>';
+    }
+    return '<div class="nb-meta"><span class="nb-tag">' + esc(it.tag) + '</span><time datetime="' + esc(it.date) + '">' + esc(it.date_label) + '</time></div>'
+      + '<h3>' + esc(it.title) + '</h3><p>' + esc(it.summary) + '</p>' + sub
+      + '<div class="nb-foot"><span class="nb-source">' + esc(it.source) + '</span><a class="nb-link" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">' + esc(it.cta || "Читать") + '<span aria-hidden="true"> →</span></a></div>';
+  }
+
+  function updateCounts(items){
+    RUBRICS.forEach(function(r){
+      var el = root.querySelector('[data-nb-count="' + r + '"]');
+      if(el) el.textContent = String(r === "all" ? items.length : items.filter(function(i){ return i.category === r; }).length);
+    });
+  }
+
+  function sync(){
+    if(!grid || typeof fetch !== "function") return;
+    fetch("assets/news-feed.json", { cache: "no-cache" })
+      .then(function(r){ if(!r.ok) throw new Error("feed"); return r.json(); })
+      .then(function(data){
+        if(!data || !Array.isArray(data.items)) return;
+        var items = data.items.filter(function(i){ return i && i.id && i.title; });
+        if(updatedEl && data.updated_label) updatedEl.textContent = data.updated_label;
+        updateCounts(items);
+        var prio = {column:0, telegram:1, editorial:2, rbc:3};
+        items.sort(function(a,b){
+          if(a.date !== b.date) return a.date < b.date ? 1 : -1;
+          return (prio[a.category] || 0) - (prio[b.category] || 0);
+        });
+        var sig = function(it){ return [it.id, it.category, it.title, it.summary, it.url, it.date_label, it.tag].join("|"); };
+        var existing = Array.prototype.slice.call(grid.querySelectorAll("[data-nb-item]"));
+        var same = existing.length === items.length && existing.every(function(el, idx){
+          return el.getAttribute("data-nb-id") === items[idx].id;
+        });
+        if(same){ apply(current); return; }
+        var frag = document.createDocumentFragment();
+        items.forEach(function(it){
+          var cat = RUBRICS.indexOf(it.category) > 0 ? it.category : "editorial";
+          var art = document.createElement("article");
+          art.className = "nb-card is-" + cat;
+          art.setAttribute("data-nb-item", "");
+          art.setAttribute("data-nb-cat", cat);
+          art.setAttribute("data-nb-id", it.id);
+          art.innerHTML = cardHtml(it);
+          frag.appendChild(art);
+        });
+        grid.innerHTML = "";
+        grid.appendChild(frag);
+        apply(current);
+      })
+      .catch(function(){ /* предразмеченная лента остаётся на странице */ });
+  }
+
+  apply("all");
+  sync();
+})();
