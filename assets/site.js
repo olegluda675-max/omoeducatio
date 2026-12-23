@@ -396,6 +396,45 @@
 
   function resolveAdvisor(q){
     var s = (q || "").toLowerCase();
+    var eduLinks = [
+      {label:"Программы на сайте", href:"#programs"},
+      {label:"Обсудить программу", href:"mailto:omosfpp@outlook.com?subject=" + encodeURIComponent("Авторские программы: обучение и консалтинг")}
+    ];
+    var eduGeneral = /(обуч|программ|образовательн|образовани|учебн|семинар|мастер-класс|тренинг|лекци|преподав|росбиотех)/.test(s) || /(^|[^а-яё])курс/.test(s);
+    var eduAudience = /(собственник|владельц|руководител|директор|управленческ[а-яё]* команд|обучить команду|для команд|университет|вуз|кафедр|магистратур|студент)/.test(s);
+    var eduNamed = /(стратегическ[а-яё]* маркетинг|управление fmcg|стратегия и управляемость|трансфер[а-яё]* технолог)/.test(s);
+    var namesService = /(протокол|досье|непростоеда|поддержк|лиценз|каталог|грант|субсид)/.test(s);
+    var namesProduct = /(протокол|досье|непростоеда|поддержк|каталог|грант|субсид)/.test(s);
+    if((eduGeneral || eduNamed) ? !namesProduct : (eduAudience && !namesService)){
+      if(/(собственник|владельц|стратегия и управляемость)/.test(s)){
+        return {
+          text: "Для собственников предназначена авторская программа «Стратегия и управляемость»: роль владельца, система контроля, полномочия команды и следующий этап компании. Это отдельный контур сопровождения собственника. Состав, календарь и условия согласуются после разбора задачи.",
+          links: eduLinks
+        };
+      }
+      if(/(управленческ[а-яё]* команд|управление fmcg|команд)/.test(s)){
+        return {
+          text: "Для управленческих команд предназначена авторская программа «Управление FMCG-бизнесом»: экономика предприятия, портфель, цена, коммерческая система, спрос и поставки, ответственность команды. Результат — план прибыльного роста и общие показатели функций. Состав, календарь и условия согласуются после разбора задачи.",
+          links: eduLinks
+        };
+      }
+      if(/(университет|вуз|кафедр|магистратур|трансфер|студент)/.test(s)){
+        return {
+          text: "Для университетов предназначена программа «Трансфер технологий и отраслевые кейсы»: гостевые модули, проектная работа студентов и связь разработок с задачами индустрии. Формат согласуется с кафедрой или центром трансфера. Есть и практика управленческой магистратуры РОСБИОТЕХ: девять групп, более 300 участников.",
+          links: eduLinks
+        };
+      }
+      if(/(руководител|директор|стратегическ[а-яё]* маркетинг)/.test(s)){
+        return {
+          text: "Для руководителей предназначена авторская программа «Стратегический маркетинг» — для генеральных, коммерческих и маркетинговых директоров FMCG. Результат работы — карта приоритетов роста и план проверки гипотез на материале компании. Состав, календарь и условия согласуются после разбора задачи.",
+          links: eduLinks
+        };
+      }
+      return {
+        text: "Авторские программы для собственников, руководителей и университетов: «Стратегический маркетинг» для руководителей, «Управление FMCG-бизнесом» для управленческих команд, «Стратегия и управляемость» для собственников и «Трансфер технологий и отраслевые кейсы» для университетов. Возможны разбор одной управленческой задачи, модульная программа или серия встреч с собственником. Состав, календарь и условия согласуются после разбора задачи.",
+        links: eduLinks
+      };
+    }
     if(s.indexOf("протокол") > -1 || s.indexOf("клинич") > -1 || s.indexOf("исследован") > -1){
       return {
         text: "«НутриПротокол» выстраивает пять этапов доказательства свойств продукта: паспорт рецептуры, оценку доклинической базы, матрицу исследования, проверку данных и структурированный вывод. Помогает R&D-командам и при переговорах с торговыми сетями.",
@@ -470,7 +509,6 @@
   }
 
   var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition || null;
-  var hasTTS = typeof window.speechSynthesis !== "undefined" && typeof window.SpeechSynthesisUtterance !== "undefined";
   var ttsEnabled = false;
   var activeProvider = null;
   var ttsBtn = document.querySelector("[data-advisor-tts]");
@@ -478,22 +516,102 @@
   var voiceSlot = document.getElementById("advisor-voice-slot");
   var voiceStatus = document.querySelector("[data-advisor-voice-status]");
 
-  if(ttsBtn && hasTTS) ttsBtn.hidden = false;
+  if(ttsBtn) ttsBtn.hidden = false;
   if(micBtn && SpeechRec) micBtn.hidden = false;
 
+  var advisorVoiceFiles = {
+    "Здравствуйте! Подскажу, как выстроить доказательную базу рецептуры («НутриПротокол» и «НутриДосье»), подготовить проект к господдержке («Поддержка.Tech») или оформить лицензию для вашего предприятия. Выберите тему или задайте вопрос.": "omo-00-greeting.mp3",
+    "Могу подобрать решение под задачу вашего пищевого предприятия: «НутриПротокол» для доказательности рецептур, «НутриДосье» для проверки версии продукта, «НеПростоЕда» для доверия на полке, «Поддержка.Tech» для мер господдержки или стратегическую сессию. Выберите тему ниже или опишите задачу.": "omo-01-default.mp3",
+    "«НутриПротокол» выстраивает пять этапов доказательства свойств продукта: паспорт рецептуры, оценку доклинической базы, матрицу исследования, проверку данных и структурированный вывод. Помогает R&D-командам и при переговорах с торговыми сетями.": "omo-02-nutriprotocol.mp3",
+    "Для вывода функционального продукта в торговые сети оптимальна связка «НутриДосье» + «НутриПротокол»: фиксируем состав и стабильность свойства конкретной версии продукта, а затем выстраиваем доказательную базу для закупщиков и маркировки по ТР ТС.": "omo-03-dossier.mp3",
+    "«НеПростоЕда» — открытый сервис прозрачности и доверия на полке. Помогает покупателю проверить аргументацию состава и усиливает доверие к бренду в дополнение к системе «Честный ЗНАК».": "omo-04-neprostoeda.mp3",
+    "Сервис «Поддержка.Tech» помогает оценить готовность производственного проекта, подобрать федеральные и региональные меры господдержки и подготовить аргументацию для институтов развития.": "omo-05-podderzhka.mp3",
+    "Цифровые сервисы «НутриПротокол», «НутриДосье», «НеПростоЕда» и «Поддержка.Tech» — авторские разработки О. М. Омельченко, доступные для коммерческого внедрения по короткому лицензионному договору. Условия согласуются под масштаб продуктовой линейки предприятия.": "omo-06-license.mp3",
+    "По вопросам членства, партнёрства и каталога Ассоциации «СФПП» на 2027 год можно перейти в раздел материалов Ассоциации или направить обращение на официальную почту sfpp@sfpp.ru.": "omo-07-membership.mp3",
+    "Для прямых B2B-заявок, стратегических сессий, аудита и лицензирования сервисов — omosfpp@outlook.com или Telegram @omo_education. Для официальных обращений в Ассоциацию «СФПП» — sfpp@sfpp.ru.": "omo-08-contacts.mp3",
+    "Авторские программы для собственников, руководителей и университетов: «Стратегический маркетинг» для руководителей, «Управление FMCG-бизнесом» для управленческих команд, «Стратегия и управляемость» для собственников и «Трансфер технологий и отраслевые кейсы» для университетов. Возможны разбор одной управленческой задачи, модульная программа или серия встреч с собственником. Состав, календарь и условия согласуются после разбора задачи.": "omo-09-programs.mp3",
+    "Для руководителей предназначена авторская программа «Стратегический маркетинг» — для генеральных, коммерческих и маркетинговых директоров FMCG. Результат работы — карта приоритетов роста и план проверки гипотез на материале компании. Состав, календарь и условия согласуются после разбора задачи.": "omo-10-leaders.mp3",
+    "Для управленческих команд предназначена авторская программа «Управление FMCG-бизнесом»: экономика предприятия, портфель, цена, коммерческая система, спрос и поставки, ответственность команды. Результат — план прибыльного роста и общие показатели функций. Состав, календарь и условия согласуются после разбора задачи.": "omo-11-teams.mp3",
+    "Для собственников предназначена авторская программа «Стратегия и управляемость»: роль владельца, система контроля, полномочия команды и следующий этап компании. Это отдельный контур сопровождения собственника. Состав, календарь и условия согласуются после разбора задачи.": "omo-12-owners.mp3",
+    "Для университетов предназначена программа «Трансфер технологий и отраслевые кейсы»: гостевые модули, проектная работа студентов и связь разработок с задачами индустрии. Формат согласуется с кафедрой или центром трансфера. Есть и практика управленческой магистратуры РОСБИОТЕХ: девять групп, более 300 участников.": "omo-13-universities.mp3"
+  };
+  var advisorVoiceUrls = {};
+  function advisorVoiceUrl(file){
+    if(advisorVoiceUrls[file]) return advisorVoiceUrls[file];
+    var data = window.SFPP_ADVISOR_VOICE_DATA;
+    var b64 = data && data[file];
+    if(!b64 || typeof window.atob !== "function" || typeof URL === "undefined" || typeof URL.createObjectURL !== "function") return null;
+    try{
+      var bin = window.atob(b64);
+      var bytes = new Uint8Array(bin.length);
+      for(var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      advisorVoiceUrls[file] = URL.createObjectURL(new Blob([bytes], {type: "audio/mpeg"}));
+      return advisorVoiceUrls[file];
+    }catch(e){ return null; }
+  }
+  var advisorVoiceLoading = null;
+  var advisorVoiceParts = ["advisor-voice-omo-00-greeting.js", "advisor-voice-omo-01-default.js", "advisor-voice-omo-02-nutriprotocol.js", "advisor-voice-omo-03-dossier.js", "advisor-voice-omo-04-neprostoeda.js", "advisor-voice-omo-05-podderzhka.js", "advisor-voice-omo-06-license.js", "advisor-voice-omo-07-membership.js", "advisor-voice-omo-08-contacts.js", "advisor-voice-omo-09-programs.js", "advisor-voice-omo-10-leaders.js", "advisor-voice-omo-11-teams.js", "advisor-voice-omo-12-owners.js", "advisor-voice-omo-13-universities.js"];
+  function advisorVoiceDataReady(){
+    var d = window.SFPP_ADVISOR_VOICE_DATA;
+    if(!d) return false;
+    for(var k in advisorVoiceFiles){ if(!d[advisorVoiceFiles[k]]) return false; }
+    return true;
+  }
+  function loadAdvisorVoiceData(done){
+    if(advisorVoiceDataReady()){ done(); return; }
+    if(advisorVoiceLoading){ advisorVoiceLoading.push(done); return; }
+    advisorVoiceLoading = [done];
+    var base = "";
+    var scripts = document.getElementsByTagName("script");
+    for(var i = 0; i < scripts.length; i++){
+      var src = scripts[i].getAttribute("src") || "";
+      if(/(^|\/)assets\/site\.js(\?|#|$)/.test(src)){ base = src.replace(/site\.js(\?.*)?(#.*)?$/, ""); break; }
+    }
+    var left = advisorVoiceParts.length;
+    advisorVoiceParts.forEach(function(name){
+      var el = document.createElement("script");
+      el.src = base + name;
+      el.onload = function(){
+        left--;
+        if(left > 0) return;
+        var q = advisorVoiceLoading; advisorVoiceLoading = null;
+        if(advisorVoiceDataReady()) q.forEach(function(f){ f(); });
+      };
+      el.onerror = function(){ left--; if(left === 0) advisorVoiceLoading = null; };
+      document.head.appendChild(el);
+    });
+  }
+    var advisorAudio = null;
+  function advisorVoiceKey(text){
+    return String(text || "").replace(/\s+/g, " ").trim();
+  }
+  function stopAdvisorVoice(){
+    if(advisorAudio){
+      try{ advisorAudio.pause(); advisorAudio.currentTime = 0; }catch(e){}
+      advisorAudio = null;
+    }
+  }
   function speakText(text){
     if(!ttsEnabled || !text) return;
     if(activeProvider && typeof activeProvider.speak === "function"){
       activeProvider.speak(text);
       return;
     }
-    if(!hasTTS) return;
+    var file = advisorVoiceFiles[advisorVoiceKey(text)];
+    if(!file || typeof window.Audio === "undefined") return;
+    if(!advisorVoiceDataReady()){
+      loadAdvisorVoiceData(function(){ if(ttsEnabled) speakText(text); });
+      return;
+    }
+    var url = advisorVoiceUrl(file);
+    if(!url) return;
+    stopAdvisorVoice();
     try{
-      window.speechSynthesis.cancel();
-      var u = new SpeechSynthesisUtterance(text);
-      u.lang = "ru-RU";
-      u.rate = 1.02;
-      window.speechSynthesis.speak(u);
+      var a = new Audio(url);
+      a.preload = "auto";
+      advisorAudio = a;
+      var p = a.play();
+      if(p && typeof p.catch === "function") p.catch(function(){});
     }catch(e){}
   }
 
@@ -518,7 +636,7 @@
     if(!panel) return;
     panel.hidden = true;
     if(fab) fab.setAttribute("aria-expanded","false");
-    if(hasTTS){ try{ window.speechSynthesis.cancel(); }catch(e){} }
+    stopAdvisorVoice();
   }
 
   document.querySelectorAll("[data-advisor-open]").forEach(function(btn){
@@ -530,11 +648,11 @@
   if(closeBtn) closeBtn.addEventListener("click", closeAdvisor);
   document.addEventListener("keydown", function(e){ if(e.key === "Escape" && panel && !panel.hidden) closeAdvisor(); });
 
-  if(ttsBtn && hasTTS){
+  if(ttsBtn){
     ttsBtn.addEventListener("click", function(){
       ttsEnabled = !ttsEnabled;
       ttsBtn.setAttribute("aria-pressed", ttsEnabled ? "true" : "false");
-      if(!ttsEnabled){ try{ window.speechSynthesis.cancel(); }catch(e){} }
+      if(!ttsEnabled) stopAdvisorVoice();
     });
   }
 

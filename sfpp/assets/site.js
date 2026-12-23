@@ -552,7 +552,6 @@ headerNav();
     var pref = isSub ? "../" : "";
 
     var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition || null;
-    var hasTTS = typeof window.speechSynthesis !== "undefined" && typeof window.SpeechSynthesisUtterance !== "undefined";
     var ttsEnabled = false;
     var activeProvider = null;
 
@@ -571,7 +570,7 @@ headerNav();
     panel.setAttribute("aria-label", "Цифровой советник СФПП");
     panel.innerHTML =
       '<div class="sfpp-advisor-head"><div><strong>Цифровой советник СФПП</strong><span>Навигация по сервисам, НутриПротоколу и каталогу 2027</span></div><div class="sfpp-advisor-head-actions">' +
-      (hasTTS ? '<button type="button" class="sfpp-advisor-tts" aria-pressed="false" title="Озвучивать ответы">🔊 Озвучка</button>' : '') +
+      '<button type="button" class="sfpp-advisor-tts" aria-pressed="false" title="Озвучивать ответы">🔊 Озвучка</button>' +
       '<button type="button" class="sfpp-advisor-close" aria-label="Закрыть советника">✕</button></div></div>' +
       '<div id="advisor-voice-slot" class="sfpp-advisor-voice-slot" hidden></div>' +
       '<div class="sfpp-advisor-feed" aria-live="polite"><div class="sfpp-advisor-msg bot">Здравствуйте! Помогу сориентироваться в направлениях Ассоциации «СФПП», маршруте «НутриПротокол», сервисах «НутриДосье», «НеПростоЕда» и «Поддержка.Tech», а также скачать каталог 2027 года. Выберите тему, напишите или задайте вопрос голосом.</div></div>' +
@@ -600,19 +599,94 @@ headerNav();
     var advForm = panel.querySelector(".sfpp-advisor-form");
     var advInput = advForm.querySelector("input");
 
+    var advisorVoiceFiles = {
+      "Здравствуйте! Помогу сориентироваться в направлениях Ассоциации «СФПП», маршруте «НутриПротокол», сервисах «НутриДосье», «НеПростоЕда» и «Поддержка.Tech», а также скачать каталог 2027 года. Выберите тему, напишите или задайте вопрос голосом.": "sfpp-00-greeting.mp3",
+      "Уточните, пожалуйста, задачу: «НутриПротокол», «НутриДосье», «НеПростоЕда», «Поддержка.Tech», «Научно-экспертный совет», «Каталог 2027» или «Членство».": "sfpp-01-default.mp3",
+      "«НутриПротокол» — флагманский научно-клинический маршрут подтверждения заявляемых свойств специализированных и функциональных продуктов. Собирает требования ТР ТС, ГОСТ, лабораторную и клиническую доказательную базу.": "sfpp-02-nutriprotocol.mp3",
+      "«НутриДосье» — цифровой паспорт специализированного или функционального пищевого продукта для работы с торговыми сетями, дистрибьюторами и экспертами.": "sfpp-03-nutridossier.mp3",
+      "«НеПростоЕда» — сервис добровольной публичной проверки продуктов на полке, дополняющий государственные реестры и маркировку «Честный ЗНАК».": "sfpp-04-neprostoeda.mp3",
+      "«Поддержка.Tech» помогает оценить готовность инвестиционного или научного проекта пищевой отрасли и подобрать федеральные и региональные меры государственной поддержки.": "sfpp-05-podderzhka.mp3",
+      "Официальный публичный каталог Ассоциации «СФПП» на 2027 год доступен для скачивания в формате PDF.": "sfpp-06-catalog.mp3",
+      "Научно-экспертный совет Ассоциации объединяет профильные вузы (РЭУ им. Г. В. Плеханова, ВГУИТ, РУДН) и отраслевых специалистов по оценке рецептур и стандартам.": "sfpp-07-science.mp3",
+      "Условия вступления и пакет документов направляются по запросу в Ассоциацию (sfpp@sfpp.ru), прямые проектные обращения — на omosfpp@outlook.com. Решение о приёме принимает Президиум.": "sfpp-08-membership.mp3"
+    };
+    var advisorVoiceUrls = {};
+    function advisorVoiceUrl(file){
+      if(advisorVoiceUrls[file]) return advisorVoiceUrls[file];
+      var data = window.SFPP_ADVISOR_VOICE_DATA;
+      var b64 = data && data[file];
+      if(!b64 || typeof window.atob !== "function" || typeof URL === "undefined" || typeof URL.createObjectURL !== "function") return null;
+      try{
+        var bin = window.atob(b64);
+        var bytes = new Uint8Array(bin.length);
+        for(var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        advisorVoiceUrls[file] = URL.createObjectURL(new Blob([bytes], {type: "audio/mpeg"}));
+        return advisorVoiceUrls[file];
+      }catch(e){ return null; }
+    }
+    var advisorVoiceLoading = null;
+    var advisorVoiceParts = ["advisor-voice-sfpp-00-greeting.js", "advisor-voice-sfpp-01-default.js", "advisor-voice-sfpp-02-nutriprotocol.js", "advisor-voice-sfpp-03-nutridossier.js", "advisor-voice-sfpp-04-neprostoeda.js", "advisor-voice-sfpp-05-podderzhka.js", "advisor-voice-sfpp-06-catalog.js", "advisor-voice-sfpp-07-science.js", "advisor-voice-sfpp-08-membership.js"];
+    function advisorVoiceDataReady(){
+      var d = window.SFPP_ADVISOR_VOICE_DATA;
+      if(!d) return false;
+      for(var k in advisorVoiceFiles){ if(!d[advisorVoiceFiles[k]]) return false; }
+      return true;
+    }
+    function loadAdvisorVoiceData(done){
+      if(advisorVoiceDataReady()){ done(); return; }
+      if(advisorVoiceLoading){ advisorVoiceLoading.push(done); return; }
+      advisorVoiceLoading = [done];
+      var base = "";
+      var scripts = document.getElementsByTagName("script");
+      for(var i = 0; i < scripts.length; i++){
+        var src = scripts[i].getAttribute("src") || "";
+        if(/(^|\/)assets\/site\.js(\?|#|$)/.test(src)){ base = src.replace(/site\.js(\?.*)?(#.*)?$/, ""); break; }
+      }
+      var left = advisorVoiceParts.length;
+      advisorVoiceParts.forEach(function(name){
+        var el = document.createElement("script");
+        el.src = base + name;
+        el.onload = function(){
+          left--;
+          if(left > 0) return;
+          var q = advisorVoiceLoading; advisorVoiceLoading = null;
+          if(advisorVoiceDataReady()) q.forEach(function(f){ f(); });
+        };
+        el.onerror = function(){ left--; if(left === 0) advisorVoiceLoading = null; };
+        document.head.appendChild(el);
+      });
+    }
+    var advisorAudio = null;
+    function advisorVoiceKey(text){
+      return String(text || "").replace(/\s+/g, " ").trim();
+    }
+    function stopAdvisorVoice(){
+      if(advisorAudio){
+        try{ advisorAudio.pause(); advisorAudio.currentTime = 0; }catch(e){}
+        advisorAudio = null;
+      }
+    }
     function speakText(text){
       if(!ttsEnabled || !text) return;
       if(activeProvider && typeof activeProvider.speak === "function"){
         activeProvider.speak(text);
         return;
       }
-      if(!hasTTS) return;
+      var file = advisorVoiceFiles[advisorVoiceKey(text)];
+      if(!file || typeof window.Audio === "undefined") return;
+      if(!advisorVoiceDataReady()){
+        loadAdvisorVoiceData(function(){ if(ttsEnabled) speakText(text); });
+        return;
+      }
+      var url = advisorVoiceUrl(file);
+      if(!url) return;
+      stopAdvisorVoice();
       try{
-        window.speechSynthesis.cancel();
-        var u = new SpeechSynthesisUtterance(text);
-        u.lang = "ru-RU";
-        u.rate = 1.02;
-        window.speechSynthesis.speak(u);
+        var a = new Audio(url);
+        a.preload = "auto";
+        advisorAudio = a;
+        var pr = a.play();
+        if(pr && typeof pr.catch === "function") pr.catch(function(){});
       }catch(e){}
     }
 
@@ -698,7 +772,7 @@ headerNav();
     function closeAdvisor(){
       panel.hidden = true;
       fab.setAttribute("aria-expanded", "false");
-      if(hasTTS){ try{ window.speechSynthesis.cancel(); }catch(e){} }
+      stopAdvisorVoice();
     }
     function submitQuery(q){
       var val = (q || "").trim();
@@ -717,7 +791,7 @@ headerNav();
       ttsBtn.addEventListener("click", function(){
         ttsEnabled = !ttsEnabled;
         ttsBtn.setAttribute("aria-pressed", ttsEnabled ? "true" : "false");
-        if(!ttsEnabled && hasTTS){ try{ window.speechSynthesis.cancel(); }catch(e){} }
+        if(!ttsEnabled) stopAdvisorVoice();
       });
     }
 
