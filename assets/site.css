@@ -704,6 +704,15 @@ section[id]{scroll-margin-top:88px}
 .feed-footer a{color:var(--gold-light)}
 .feed-footer a:hover{color:var(--white)}
 
+/* Последняя карточка закрывает неполный ряд */
+@media (min-width:1025px){
+  .feed-grid:not(:has(> [hidden])) > .feed-card:last-child:nth-child(3n){grid-column:span 3}
+  .feed-grid:not(:has(> [hidden])) > .feed-card:last-child:nth-child(3n+1){grid-column:span 2}
+}
+@media (min-width:681px) and (max-width:1024px){
+  .feed-grid:not(:has(> [hidden])) > .feed-card:last-child:nth-child(2n){grid-column:span 2}
+}
+
 @media (max-width:1024px){
   .feed-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .feed-card-featured{grid-column:span 2}
