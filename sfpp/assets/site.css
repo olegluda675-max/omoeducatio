@@ -161,6 +161,7 @@ h3{font-size:1.38rem;color:var(--forest)}
 .council-card h4{margin:0 0 8px;font-size:1.2rem}
 
 .legal-panel{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;padding:28px;background:linear-gradient(180deg,#fffdf8,var(--parchment-2));border:1px solid var(--line)}
+.legal-panel-single{grid-template-columns:1fr}
 .legal-panel ul{margin:14px 0 0;padding-left:18px}
 .deposit{padding:22px;background:var(--forest);color:#F4EFE3;border:1px solid rgba(181,148,91,.45)}
 .deposit h3,.deposit a{color:#F4EFE3}
