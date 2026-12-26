@@ -988,3 +988,126 @@ summary{cursor:pointer;font-weight:600}
 .folio-dot{margin-left:-1px}
 .folio-step-name{order:1;font-size:1.18rem}
 .folio-toggle{order:2;width:40px;height:40px}
+
+/* === T47: живая графика дерева отрасли и схемы экосистемы; мобильное дерево === */
+.sfpp-tree-pulses,.sfpp-eco-pulses{pointer-events:none}
+.sfpp-tree-pulse{
+  fill:none;stroke:#FFF3D2;stroke-width:3;stroke-linecap:round;
+  stroke-dasharray:7 93;stroke-dashoffset:100;opacity:.5;
+  filter:drop-shadow(0 0 5px rgba(255,236,190,.9));
+  animation:sfpp-flow 5.2s linear infinite;
+}
+.sfpp-tree-pulse-stem{stroke:#FFE9B0;stroke-width:3.4;stroke-dasharray:9 91;opacity:.75;animation-duration:6.4s}
+.sfpp-tree-pulse.is-active{opacity:1;stroke-width:4.2;stroke:#FFFBEA;animation-duration:2.8s}
+.sfpp-tree-pulse[data-pulse-order="1"]{animation-delay:-.8s}
+.sfpp-tree-pulse[data-pulse-order="2"]{animation-delay:-1.6s}
+.sfpp-tree-pulse[data-pulse-order="3"]{animation-delay:-2.4s}
+.sfpp-tree-pulse[data-pulse-order="4"]{animation-delay:-3.2s}
+.sfpp-tree-pulse[data-pulse-order="5"]{animation-delay:-4s}
+@keyframes sfpp-flow{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+.sfpp-tree-halo{transform-box:view-box;transform-origin:280px 230px}
+.sfpp-tree-halo-gold{animation:sfpp-halo-spin 48s linear infinite}
+.sfpp-tree-halo-emerald{animation:sfpp-halo-breathe 5.6s ease-in-out infinite}
+@keyframes sfpp-halo-spin{to{transform:rotate(360deg)}}
+@keyframes sfpp-halo-breathe{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:1;transform:scale(1.045)}}
+.sfpp-tree-core{transform-box:fill-box;transform-origin:center;animation:sfpp-core-breathe 3.8s ease-in-out infinite;filter:drop-shadow(0 0 8px rgba(241,218,159,.7))}
+@keyframes sfpp-core-breathe{0%,100%{transform:scale(1);opacity:.8}50%{transform:scale(1.35);opacity:1}}
+.sfpp-tree-stem{animation:sfpp-stem-glow 5.6s ease-in-out infinite}
+@keyframes sfpp-stem-glow{0%,100%{filter:drop-shadow(0 0 8px rgba(232,206,150,.28))}50%{filter:drop-shadow(0 0 16px rgba(241,218,159,.6))}}
+.sfpp-tree-beacon{position:relative}
+.sfpp-tree-beacon::after{
+  content:"";position:absolute;inset:-5px;border-radius:50%;
+  border:1.5px solid rgba(232,206,150,.75);
+  animation:sfpp-beacon-ring 3.2s ease-out infinite;
+}
+.sfpp-tree-node.n-1 .sfpp-tree-beacon::after{animation-delay:-.5s}
+.sfpp-tree-node.n-2 .sfpp-tree-beacon::after{animation-delay:-1s}
+.sfpp-tree-node.n-3 .sfpp-tree-beacon::after{animation-delay:-1.5s}
+.sfpp-tree-node.n-4 .sfpp-tree-beacon::after{animation-delay:-2s}
+.sfpp-tree-node.n-5 .sfpp-tree-beacon::after{animation-delay:-2.5s}
+.sfpp-tree-node.is-active .sfpp-tree-beacon::after{border-color:rgba(6,24,18,.55)}
+@keyframes sfpp-beacon-ring{0%{transform:scale(.6);opacity:.9}70%{transform:scale(1.9);opacity:0}100%{transform:scale(1.9);opacity:0}}
+.sfpp-tree-node{animation:sfpp-node-breathe 4.4s ease-in-out infinite}
+.sfpp-tree-node.n-1{animation-delay:-.7s}.sfpp-tree-node.n-2{animation-delay:-1.4s}
+.sfpp-tree-node.n-3{animation-delay:-2.1s}.sfpp-tree-node.n-4{animation-delay:-2.8s}.sfpp-tree-node.n-5{animation-delay:-3.5s}
+@keyframes sfpp-node-breathe{
+  0%,100%{box-shadow:0 8px 22px rgba(0,0,0,.35),0 0 0 0 rgba(86,168,128,0)}
+  50%{box-shadow:0 8px 22px rgba(0,0,0,.35),0 0 0 5px rgba(86,168,128,.16),0 0 22px 4px rgba(232,206,150,.22)}
+}
+.sfpp-tree-node.is-active{animation-name:sfpp-node-breathe-active}
+@keyframes sfpp-node-breathe-active{
+  0%,100%{box-shadow:0 0 0 4px rgba(232,206,150,.24),0 12px 28px rgba(197,162,101,.36)}
+  50%{box-shadow:0 0 0 7px rgba(232,206,150,.30),0 0 30px 8px rgba(241,218,159,.42),0 12px 28px rgba(197,162,101,.36)}
+}
+.sfpp-tree-node:hover,.sfpp-tree-node:focus-visible,.sfpp-tree-node.is-active{animation-play-state:paused}
+.sfpp-tree-shoots path.is-preview{stroke:#F1DA9F;stroke-width:3.6;opacity:1;filter:drop-shadow(0 0 8px rgba(241,218,159,.45))}
+.sfpp-tree-detail.is-switching > div:first-child{animation:sfpp-detail-in .45s ease both}
+@keyframes sfpp-detail-in{from{opacity:.25;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.sfpp-eco-pulse{
+  stroke:#FFF3D2;stroke-width:3;stroke-linecap:round;fill:none;pointer-events:none;
+  stroke-dasharray:8 92;stroke-dashoffset:100;opacity:.7;
+  filter:drop-shadow(0 0 5px rgba(255,236,190,.9));
+  animation:sfpp-flow 3.8s linear infinite;
+}
+.sfpp-eco-pulse[data-eco-pulse="neprostoeda"]{animation-delay:-.9s}
+.sfpp-eco-pulse[data-eco-pulse="support"]{animation-delay:-1.8s}
+.sfpp-eco-pulse[data-eco-pulse="sfpp"]{animation-delay:-2.7s}
+.sfpp-eco-pulse-arc{stroke:#9FE0BE;stroke-width:2.2;opacity:.6;animation-duration:6s}
+.sfpp-eco-pulse.is-active{opacity:1;stroke-width:4.2;animation-duration:2.2s}
+.sfpp-eco-links [data-eco-link]{transition:stroke-width .25s ease,opacity .25s ease}
+.sfpp-eco-links [data-eco-link].is-active{stroke:#F3DDA9;stroke-width:3}
+.sfpp-eco-links.is-linked [data-eco-link].is-active{filter:drop-shadow(0 0 6px rgba(241,218,159,.7))}
+.sfpp-eco-halo{transform-box:view-box;transform-origin:320px 195px}
+.sfpp-eco-halo-a{animation:sfpp-halo-spin 60s linear infinite}
+.sfpp-eco-halo-b{animation:sfpp-halo-breathe 5s ease-in-out infinite}
+.sfpp-eco-node circle.node-ring{transform-box:fill-box;transform-origin:center}
+.sfpp-eco-node{animation:sfpp-eco-float 6s ease-in-out infinite}
+.sfpp-eco-node[data-sfpp-eco-node="neprostoeda"]{animation-delay:-1.5s}
+.sfpp-eco-node[data-sfpp-eco-node="support"]{animation-delay:-3s}
+.sfpp-eco-node[data-sfpp-eco-node="sfpp"]{animation-delay:-4.5s}
+@keyframes sfpp-eco-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.sfpp-eco-node.is-active circle.node-ring{animation:sfpp-eco-ring 3.4s ease-in-out infinite}
+@keyframes sfpp-eco-ring{0%,100%{filter:drop-shadow(0 0 4px rgba(232,206,150,.35))}50%{filter:drop-shadow(0 0 14px rgba(241,218,159,.75))}}
+
+@media (max-width:960px){
+  .sfpp-tree-canvas{
+    min-height:0;padding:0;aspect-ratio:560/500;
+  }
+  .sfpp-tree-svg{opacity:1;inset:0 0 44px 0;width:100%;height:calc(100% - 44px)}
+  .sfpp-tree-nodes{
+    position:absolute;inset:0 0 44px 0;display:block;min-height:0;padding:0;width:100%;height:auto;
+  }
+  .sfpp-tree-node{
+    position:absolute;transform:translate(-50%,-50%);width:auto;max-width:44%;
+    justify-content:flex-start;gap:7px;padding:7px 11px;font-size:.8rem;min-height:40px;
+    white-space:normal;
+  }
+  .sfpp-tree-node:hover,.sfpp-tree-node:focus-visible{transform:translate(-50%,-50%) scale(1.04)}
+  .sfpp-tree-node.n-0{left:72%;top:13%}
+  .sfpp-tree-node.n-1{left:27%;top:25%}
+  .sfpp-tree-node.n-2{left:73%;top:40%}
+  .sfpp-tree-node.n-3{left:27%;top:54%}
+  .sfpp-tree-node.n-4{left:72%;top:68%}
+  .sfpp-tree-node.n-5{left:28%;top:82%}
+  .sfpp-tree-caption{
+    position:absolute;left:50%;bottom:8px;transform:translateX(-50%);display:block;margin:0;
+    white-space:normal;text-align:center;font-size:.7rem;padding:4px 10px;max-width:92%;width:max-content;line-height:1.25;
+  }
+}
+@media (max-width:480px){
+  .sfpp-tree-nodes{grid-template-columns:none}
+  .sfpp-tree-node{font-size:.74rem;padding:6px 9px;gap:6px;min-height:38px;max-width:43%}
+  .sfpp-tree-node.n-4{max-width:40%}
+  .sfpp-tree-beacon{width:8px;height:8px}
+  .sfpp-tree-caption{font-size:.64rem}
+}
+@media (max-width:360px){
+  .sfpp-tree-node{font-size:.68rem;padding:5px 8px}
+}
+@media (prefers-reduced-motion:reduce){
+  .sfpp-tree-pulse,.sfpp-eco-pulse{opacity:.0}
+  .sfpp-tree-pulse.is-active,.sfpp-eco-pulse.is-active{opacity:.0}
+}
+
+.sfpp-tree-shoots path{pointer-events:stroke;cursor:pointer}

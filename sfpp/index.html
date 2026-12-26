@@ -207,8 +207,9 @@
                 <stop offset="100%" stop-color="#F5E4B7"/>
               </linearGradient>
             </defs>
-            <circle cx="280" cy="230" r="168" fill="none" stroke="rgba(232,206,150,0.09)" stroke-dasharray="4 7"/>
-            <circle cx="280" cy="230" r="112" fill="none" stroke="rgba(182,93,65,0.14)"/>
+            <circle class="sfpp-tree-halo sfpp-tree-halo-gold" cx="280" cy="230" r="168" fill="none" stroke="rgba(232,206,150,0.16)" stroke-dasharray="4 7"/>
+            <circle class="sfpp-tree-halo sfpp-tree-halo-emerald" cx="280" cy="230" r="112" fill="none" stroke="rgba(86,168,128,0.26)"/>
+            <circle class="sfpp-tree-core" cx="278" cy="414" r="9" fill="rgba(241,218,159,0.22)" stroke="#F1DA9F" stroke-width="1.6"/>
             <path class="sfpp-tree-stem" d="M276 414 C284 382 256 360 262 324 C267 294 294 280 290 246 C286 212 264 196 271 164 C278 136 296 118 296 88 C296 58 282 38 294 14"/>
             <g class="sfpp-tree-shoots">
               <path data-tree-branch="nutriprotocol" class="is-active" d="M295 88 C322 86 352 76 382 64 C402 56 420 56 436 58 M362 72 C378 52 386 40 404 34"/>
@@ -217,6 +218,15 @@
               <path data-tree-branch="support" d="M266 268 C234 262 214 242 194 226 C172 208 148 214 126 212 M186 226 C168 238 152 246 132 244"/>
               <path data-tree-branch="science" d="M290 256 C322 258 338 274 358 292 C380 312 406 310 434 304 M366 298 C382 282 396 274 416 272"/>
               <path data-tree-branch="agenda" d="M264 334 C232 326 214 304 194 292 C172 278 148 286 128 292 M186 296 C166 312 152 320 132 318"/>
+            </g>
+            <g class="sfpp-tree-pulses" aria-hidden="true">
+              <path class="sfpp-tree-pulse sfpp-tree-pulse-stem" pathLength="100" d="M276 414 C284 382 256 360 262 324 C267 294 294 280 290 246 C286 212 264 196 271 164 C278 136 296 118 296 88 C296 58 282 38 294 14"/>
+              <path class="sfpp-tree-pulse is-active" data-tree-pulse="nutriprotocol" data-pulse-order="0" pathLength="100" d="M295 88 C322 86 352 76 382 64 C402 56 420 56 436 58 M362 72 C378 52 386 40 404 34"/>
+              <path class="sfpp-tree-pulse" data-tree-pulse="nutridossier" data-pulse-order="1" pathLength="100" d="M274 156 C236 150 218 130 196 118 C174 106 146 112 128 108 M194 118 C178 130 162 134 144 130"/>
+              <path class="sfpp-tree-pulse" data-tree-pulse="neprostoeda" data-pulse-order="2" pathLength="100" d="M282 192 C310 186 336 170 364 170 C392 170 416 172 444 182 M368 172 C384 152 406 152 422 144"/>
+              <path class="sfpp-tree-pulse" data-tree-pulse="support" data-pulse-order="3" pathLength="100" d="M266 268 C234 262 214 242 194 226 C172 208 148 214 126 212 M186 226 C168 238 152 246 132 244"/>
+              <path class="sfpp-tree-pulse" data-tree-pulse="science" data-pulse-order="4" pathLength="100" d="M290 256 C322 258 338 274 358 292 C380 312 406 310 434 304 M366 298 C382 282 396 274 416 272"/>
+              <path class="sfpp-tree-pulse" data-tree-pulse="agenda" data-pulse-order="5" pathLength="100" d="M264 334 C232 326 214 304 194 292 C172 278 148 286 128 292 M186 296 C166 312 152 320 132 318"/>
             </g>
             <path class="sfpp-tree-ground" d="M206 414 C244 402 308 402 346 414 M228 422 C258 416 300 416 324 422"/>
           </svg>
@@ -308,15 +318,23 @@
             </linearGradient>
           </defs>
           <circle cx="320" cy="195" r="158" fill="url(#sfppCoreGlow)"/>
-          <circle cx="320" cy="195" r="146" fill="none" stroke="rgba(232,206,150,0.2)" stroke-dasharray="4 7"/>
-          <circle cx="320" cy="195" r="96" fill="none" stroke="rgba(232,206,150,0.16)"/>
-          <g stroke="url(#sfppGoldArc)" stroke-width="1.6" opacity="0.65">
-            <line x1="320" y1="195" x2="145" y2="95"/>
-            <line x1="320" y1="195" x2="495" y2="95"/>
-            <line x1="320" y1="195" x2="145" y2="295"/>
-            <line x1="320" y1="195" x2="495" y2="295"/>
-            <path d="M145 95 Q 320 42 495 95" fill="none" stroke-dasharray="3 5"/>
-            <path d="M145 295 Q 320 348 495 295" fill="none" stroke-dasharray="3 5"/>
+          <circle class="sfpp-eco-halo sfpp-eco-halo-a" cx="320" cy="195" r="146" fill="none" stroke="rgba(232,206,150,0.2)" stroke-dasharray="4 7"/>
+          <circle class="sfpp-eco-halo sfpp-eco-halo-b" cx="320" cy="195" r="96" fill="none" stroke="rgba(86,168,128,0.28)"/>
+          <g class="sfpp-eco-links" stroke="url(#sfppGoldArc)" stroke-width="1.6" opacity="0.65">
+            <line data-eco-link="nutridossier" x1="320" y1="195" x2="145" y2="95"/>
+            <line data-eco-link="neprostoeda" x1="320" y1="195" x2="495" y2="95"/>
+            <line data-eco-link="support" x1="320" y1="195" x2="145" y2="295"/>
+            <line data-eco-link="sfpp" x1="320" y1="195" x2="495" y2="295"/>
+            <path class="sfpp-eco-arc" d="M145 95 Q 320 42 495 95" fill="none" stroke-dasharray="3 5"/>
+            <path class="sfpp-eco-arc" d="M145 295 Q 320 348 495 295" fill="none" stroke-dasharray="3 5"/>
+          </g>
+          <g class="sfpp-eco-pulses" aria-hidden="true">
+            <line class="sfpp-eco-pulse" data-eco-pulse="nutridossier" pathLength="100" x1="320" y1="195" x2="145" y2="95"/>
+            <line class="sfpp-eco-pulse" data-eco-pulse="neprostoeda" pathLength="100" x1="320" y1="195" x2="495" y2="95"/>
+            <line class="sfpp-eco-pulse" data-eco-pulse="support" pathLength="100" x1="320" y1="195" x2="145" y2="295"/>
+            <line class="sfpp-eco-pulse" data-eco-pulse="sfpp" pathLength="100" x1="320" y1="195" x2="495" y2="295"/>
+            <path class="sfpp-eco-pulse sfpp-eco-pulse-arc" pathLength="100" d="M145 95 Q 320 42 495 95" fill="none"/>
+            <path class="sfpp-eco-pulse sfpp-eco-pulse-arc" pathLength="100" d="M495 295 Q 320 348 145 295" fill="none"/>
           </g>
           <g class="sfpp-eco-node is-active" data-sfpp-eco-node="nutriprotocol" tabindex="0" role="button" aria-label="НутриПротокол">
             <circle class="node-ring" cx="320" cy="195" r="64" fill="rgba(197,162,101,0.22)" stroke="#E8CE96" stroke-width="2.4"/>

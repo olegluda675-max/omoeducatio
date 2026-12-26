@@ -397,6 +397,19 @@ headerNav();
     var item = ecoMap[key];
     if(!item || !ecoDetail) return;
     ecoNodes.forEach(function(n){ n.classList.toggle("is-active", n.getAttribute("data-sfpp-eco-node") === key); });
+    var ecoLinks = document.querySelectorAll("[data-eco-link]");
+    var ecoPulses = document.querySelectorAll("[data-eco-pulse]");
+    var linkKey = key === "nutriprotocol" ? "" : key;
+    ecoLinks.forEach(function(l){
+      var on = key === "nutriprotocol" || l.getAttribute("data-eco-link") === linkKey;
+      l.classList.toggle("is-active", on);
+    });
+    ecoPulses.forEach(function(l){
+      var pk = l.getAttribute("data-eco-pulse");
+      l.classList.toggle("is-active", key === "nutriprotocol" || pk === linkKey);
+    });
+    var lg = document.querySelector(".sfpp-eco-links");
+    if(lg) lg.classList.toggle("is-linked", key !== "nutriprotocol");
     var k = ecoDetail.querySelector("[data-se-kicker]");
     var t = ecoDetail.querySelector("[data-se-title]");
     var d = ecoDetail.querySelector("[data-se-desc]");
@@ -416,8 +429,12 @@ headerNav();
       else { a.removeAttribute("target"); a.removeAttribute("rel"); }
     }
   }
+  if(ecoNodes.length){
+    document.querySelectorAll("[data-eco-pulse]").forEach(function(l){ l.classList.add("is-active"); });
+  }
   ecoNodes.forEach(function(n){
     n.addEventListener("click", function(){ renderEco(n.getAttribute("data-sfpp-eco-node")); });
+    n.addEventListener("mouseenter", function(){ renderEco(n.getAttribute("data-sfpp-eco-node")); });
     n.addEventListener("keydown", function(ev){
       if(ev.key === "Enter" || ev.key === " "){ ev.preventDefault(); renderEco(n.getAttribute("data-sfpp-eco-node")); }
     });
@@ -507,6 +524,7 @@ headerNav();
 
   var treeNodes = document.querySelectorAll("[data-tree-node]");
   var treeBranches = document.querySelectorAll("[data-tree-branch]");
+  var treePulses = document.querySelectorAll("[data-tree-pulse]");
   var treeDetail = document.querySelector("[data-tree-detail]");
   function renderTree(key){
     var item = treeMap[key];
@@ -518,7 +536,17 @@ headerNav();
     });
     treeBranches.forEach(function(b){
       b.classList.toggle("is-active", b.getAttribute("data-tree-branch") === key);
+      b.classList.remove("is-preview");
     });
+    treePulses.forEach(function(b){
+      b.classList.toggle("is-active", b.getAttribute("data-tree-pulse") === key);
+    });
+    if(treeDetail && treeDetail.getAttribute("data-tree-shown") !== key){
+      treeDetail.setAttribute("data-tree-shown", key);
+      treeDetail.classList.remove("is-switching");
+      void treeDetail.offsetWidth;
+      treeDetail.classList.add("is-switching");
+    }
     var k = treeDetail.querySelector("[data-td-kicker]");
     var t = treeDetail.querySelector("[data-td-title]");
     var d = treeDetail.querySelector("[data-td-desc]");
@@ -542,6 +570,11 @@ headerNav();
   }
   treeNodes.forEach(function(n){
     n.addEventListener("click", function(){ renderTree(n.getAttribute("data-tree-node")); });
+    n.addEventListener("mouseenter", function(){ renderTree(n.getAttribute("data-tree-node")); });
+    n.addEventListener("focus", function(){ renderTree(n.getAttribute("data-tree-node")); });
+  });
+  treeBranches.forEach(function(b){
+    b.addEventListener("click", function(){ renderTree(b.getAttribute("data-tree-branch")); });
   });
 
   function initSfppAdvisor(){
