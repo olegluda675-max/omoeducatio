@@ -1111,3 +1111,21 @@ summary{cursor:pointer;font-weight:600}
 }
 
 .sfpp-tree-shoots path{pointer-events:stroke;cursor:pointer}
+
+/* === T50: устойчивая высота мобильного дерева в WebKit/iOS Safari; дерево видно и при уменьшении движения === */
+@media (max-width:960px){
+  .sfpp-tree-canvas{min-height:340px;aspect-ratio:560/500}
+  .sfpp-tree-svg{opacity:1;min-height:296px}
+  .sfpp-tree-nodes{display:block;position:absolute;grid-template-columns:none}
+  .sfpp-tree-node{position:absolute}
+  .sfpp-tree-stem,.sfpp-tree-shoots path{visibility:visible}
+}
+@supports not (aspect-ratio: 1 / 1){
+  @media (max-width:960px){
+    .sfpp-tree-canvas{height:360px}
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  .sfpp-tree-svg,.sfpp-tree-stem,.sfpp-tree-shoots path,.sfpp-tree-nodes,.sfpp-tree-node,.sfpp-tree-ground{opacity:1;visibility:visible}
+  .sfpp-tree-pulse,.sfpp-eco-pulse{opacity:0}
+}
