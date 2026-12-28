@@ -2,7 +2,10 @@
   "@context": "https://schema.org",
   "@type": "Organization",
   "name": "Ассоциация «СФПП»",
-  "alternateName": ["СФПП", "Союз разработчиков, производителей и дистрибьюторов специализированных и функциональных пищевых продуктов"],
+  "alternateName": [
+    "СФПП",
+    "Союз разработчиков, производителей и дистрибьюторов специализированных и функциональных пищевых продуктов"
+  ],
   "url": "https://xn--o1aaem.com/",
   "logo": "https://xn--o1aaem.com/assets/logo.png",
   "image": "https://xn--o1aaem.com/assets/og-sfpp.png",
@@ -15,9 +18,38 @@
     "addressLocality": "Москва",
     "addressCountry": "RU"
   },
-  "areaServed": ["RU", "BY", "KZ", "AM", "KG"],
+  "areaServed": [
+    "RU",
+    "BY",
+    "KZ",
+    "AM",
+    "KG"
+  ],
   "sameAs": [
     "https://t.me/sfpp_focus",
     "https://companies.rbc.ru/id/1267700000545-assotsiatsiya-sfpp/"
+  ],
+  "member": [
+    {
+      "@type": "Person",
+      "name": "Игорь Витальевич Минин",
+      "jobTitle": "Президент Ассоциации «СФПП»",
+      "url": "https://omoeducation.online/sfpp/members.html#leadership",
+      "image": "https://omoeducation.online/sfpp/assets/igor-minin.jpg"
+    },
+    {
+      "@type": "Person",
+      "name": "Олег Михайлович Омельченко",
+      "jobTitle": "Исполнительный вице-президент Ассоциации «СФПП»",
+      "url": "https://omoeducation.online/sfpp/members.html#leadership",
+      "image": "https://omoeducation.online/sfpp/assets/oleg-omelchenko.jpg"
+    },
+    {
+      "@type": "Person",
+      "name": "Роман Сергеевич Козырев",
+      "jobTitle": "Член Президиума Ассоциации «СФПП»",
+      "url": "https://omoeducation.online/sfpp/members.html#leadership",
+      "image": "https://omoeducation.online/sfpp/assets/roman-kozyrev.png"
+    }
   ]
 }

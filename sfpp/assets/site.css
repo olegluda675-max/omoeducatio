@@ -1130,4 +1130,16 @@ summary{cursor:pointer;font-weight:600}
   .sfpp-tree-pulse,.sfpp-eco-pulse{opacity:0}
 }
 
+#leadership .leadership{grid-template-columns:repeat(3,minmax(0,1fr))}
+#leadership .leadership-card{grid-template-columns:1fr;align-content:start;text-align:center;gap:23px;padding:26px 15px}
+#leadership .leadership-portrait-frame{width:min(188px,90%);justify-self:center}
+#leadership .leadership-card h3{margin:6px auto 0;max-width:18ch;text-wrap:balance;font-size:clamp(20px,1.72vw,26px)}
+#leadership .leadership-card .kicker{font-size:clamp(10px,.82vw,12px);letter-spacing:.08em;text-wrap:balance}
+@media(max-width:860px){
+#leadership .leadership{grid-template-columns:1fr}
+#leadership .leadership-card{grid-template-columns:clamp(72px,22vw,134px) minmax(0,1fr);text-align:left;gap:15px;padding:15px}
+#leadership .leadership-portrait-frame{width:100%;padding:4px}
+#leadership .leadership-card h3{margin:6px 0 0;font-size:clamp(17px,4.7vw,24px)}
+}
+
 .sfpp-guide-link{margin:0 0 24px}.sfpp-guide-link a.button.gold{color:#0a241b;background:#e9d3a4}.sfpp-guide-link a.button.gold:hover{background:#f7e7c6}
