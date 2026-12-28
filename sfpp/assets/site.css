@@ -1129,3 +1129,5 @@ summary{cursor:pointer;font-weight:600}
   .sfpp-tree-svg,.sfpp-tree-stem,.sfpp-tree-shoots path,.sfpp-tree-nodes,.sfpp-tree-node,.sfpp-tree-ground{opacity:1;visibility:visible}
   .sfpp-tree-pulse,.sfpp-eco-pulse{opacity:0}
 }
+
+.sfpp-guide-link{margin:0 0 24px}.sfpp-guide-link a.button.gold{color:#0a241b;background:#e9d3a4}.sfpp-guide-link a.button.gold:hover{background:#f7e7c6}

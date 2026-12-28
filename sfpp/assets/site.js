@@ -1,4 +1,5 @@
 const FAQ=[
+  {id:"guide",q:"Как работать с цифровыми сервисами СФПП?",answer:"В гиде собраны инструкции по подбору мер поддержки, проверке продукта, подготовке исследования и обращению в Ассоциацию.",href:"assets/sfpp-digital-guide.pdf"},
   {id:"A1",q:"Что такое СФПП? Чем вы занимаетесь?",answer:"Ассоциация «СФПП» объединяет разработчиков, производителей и дистрибьюторов специализированных и функциональных пищевых продуктов в России и странах ЕАЭС. Мы связываем науку с производством, формируем отраслевую позицию и помогаем подтверждать свойства продукции."},
   {id:"A2",q:"Кто руководит Ассоциацией?",answer:"Президент: Игорь Витальевич Минин. Исполнительный вице-президент: Олег Михайлович Омельченко."},
   {id:"A3",q:"Где вы находитесь? Как связаться?",answer:"Офис: Москва, ул. Щепкина, д. 29. Телефон +7 495 222-55-18. Официальная почта Ассоциации: sfpp@sfpp.ru."},
@@ -82,6 +83,7 @@ if($("audience")){
     media:["E1","E2","A2","D2","A3","F1","F4"],
     member:["D2","A7","A2","A3","F1","F4"]
   };
+  Object.values(groups).forEach(ids=>{ids.push("guide");});
   let misses=0;
   function render(){
     const q=$("faq-search").value.toLowerCase().trim();
@@ -464,7 +466,7 @@ headerNav();
         "Оценка регуляторной готовности до запуска серийного производства",
         "Публичный портал сервиса — нутридосье.рф"
       ],
-      href: "https://xn--d1ahbdjlc9a3i.xn--p1ai/",
+      href: "https://xn--d1achthjkdi0h.xn--p1ai/",
       cta: "Открыть нутридосье.рф",
       ask: "НутриДосье"
     },
@@ -579,7 +581,7 @@ headerNav();
 
   function initSfppAdvisor(){
     if(document.querySelector(".sfpp-advisor-fab")) return;
-    var isSub = location.pathname.indexOf("/nutriprotocol/") > -1 || location.pathname.indexOf("/nutridossier/") > -1;
+    var isSub = location.pathname.indexOf("/news/") > -1 || location.pathname.indexOf("/nutriprotocol/") > -1 || location.pathname.indexOf("/nutridossier/") > -1;
     var pref = isSub ? "../" : "";
 
     var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition || null;
@@ -746,6 +748,9 @@ headerNav();
 
     function answer(q){
       var s = (q || "").toLowerCase();
+      if(/гид|гайд|инструкц|каталог.*(сервис|ресурс)|цифров.*каталог/.test(s)){
+        return {text:FAQ.find(x=>x.id==="guide").answer,links:[{label:"Открыть гид в PDF",href:pref+"assets/sfpp-digital-guide.pdf"}]};
+      }
       if(s.indexOf("протокол") > -1 || s.indexOf("клинич") > -1 || s.indexOf("исследован") > -1){
         return {
           text: "«НутриПротокол» — флагманский научно-клинический маршрут подтверждения заявляемых свойств специализированных и функциональных продуктов. Собирает требования ТР ТС, ГОСТ, лабораторную и клиническую доказательную базу.",
@@ -755,7 +760,7 @@ headerNav();
       if(s.indexOf("досье") > -1 || s.indexOf("рецептур") > -1 || s.indexOf("маркиров") > -1){
         return {
           text: "«НутриДосье» — цифровой паспорт специализированного или функционального пищевого продукта для работы с торговыми сетями, дистрибьюторами и экспертами.",
-          links: [{ label: "Перейти на нутридосье.рф", href: "https://xn--d1ahbdjlc9a3i.xn--p1ai/" }, { label: "Обзор на сайте СФПП", href: pref + "nutridossier/" }]
+          links: [{ label: "Перейти на нутридосье.рф", href: "https://xn--d1achthjkdi0h.xn--p1ai/" }, { label: "Обзор на сайте СФПП", href: pref + "nutridossier/" }]
         };
       }
       if(s.indexOf("непросто") > -1 || s.indexOf("полк") > -1 || s.indexOf("потребител") > -1){
