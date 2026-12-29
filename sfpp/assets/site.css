@@ -1143,3 +1143,8 @@ summary{cursor:pointer;font-weight:600}
 }
 
 .sfpp-guide-link{margin:0 0 24px}.sfpp-guide-link a.button.gold{color:#0a241b;background:#e9d3a4}.sfpp-guide-link a.button.gold:hover{background:#f7e7c6}
+
+/* Логотип правообладателя */
+.om-owner-mark{display:block;width:min(100%,360px);margin:12px 0 18px;text-decoration:none}
+.om-owner-mark img{display:block;width:100%;height:auto}
+.om-owner-mark:focus-visible{outline:3px solid #c68a51;outline-offset:4px}

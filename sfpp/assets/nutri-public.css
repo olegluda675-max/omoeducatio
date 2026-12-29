@@ -11,3 +11,8 @@ body{background:linear-gradient(148deg,#fffefa,#f5fcf9 40%,#eef7fb 77%,#fbf9f1)}
 .ladder details:nth-of-type(5) summary{background:#fff4e1}
 .example{background:linear-gradient(144deg,#fff9ec,#ebf8f3 65%,#e8f3f9);border-color:#a9cec7;border-left-color:#51897d}
 .demo-ip,.demo-faq{scroll-margin-top:5rem}.demo-faq{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));gap:.65rem;align-items:start}.demo-faq details{border:1px solid #b7d4cc;border-radius:.6rem;background:#fffefa;padding:.62rem .78rem;color:#183a36}.demo-faq summary{cursor:pointer;font-weight:700;color:#1d5148}.demo-faq p{margin:.65rem 0 0}.demo-faq a,.demo-ip a{color:#155b50;text-decoration:underline}.demo-jumps{display:flex;flex-wrap:wrap;gap:1rem;padding-top:.75rem}
+
+/* Логотип правообладателя */
+.om-owner-mark{display:block;width:min(100%,360px);margin:12px 0 18px;text-decoration:none}
+.om-owner-mark img{display:block;width:100%;height:auto}
+.om-owner-mark:focus-visible{outline:3px solid #c68a51;outline-offset:4px}
