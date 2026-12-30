@@ -316,6 +316,7 @@
     buildBrief();
   }
 
+  var programClearedServices = null;
   document.querySelectorAll("[data-b2b-prefill]").forEach(function(btn){
     btn.addEventListener("click", function(){
       if(!form) return;
@@ -325,6 +326,14 @@
       var ptop = btn.getAttribute("data-prefill-topic");
       if(tSel && pt) tSel.value = pt;
       if(topicInp && ptop) topicInp.value = ptop;
+      if(programClearedServices && pt === "Короткий лицензионный договор"){
+        if(!form.querySelector("[name='service']:checked")){
+          form.querySelectorAll("[name='service']").forEach(function(service){
+            service.checked = programClearedServices.indexOf(service.value) !== -1;
+          });
+        }
+        programClearedServices = null;
+      }
       buildBrief();
       var target = document.getElementById("inquiry");
       if(target) target.scrollIntoView({behavior:"smooth"});
@@ -337,6 +346,9 @@
     programCta.addEventListener("click", function(){
       var typeSel = form.querySelector("[name='type']");
       var topicInp = form.querySelector("[name='topic']");
+      if(!programClearedServices){
+        programClearedServices = Array.prototype.slice.call(form.querySelectorAll("[name='service']:checked")).map(function(service){ return service.value; });
+      }
       if(typeSel) typeSel.value = "Научное и образовательное сотрудничество";
       if(topicInp && topicInp.value === "Вывод функционального продукта в сети (НутриПротокол + НутриДосье)"){
         topicInp.value = "";
