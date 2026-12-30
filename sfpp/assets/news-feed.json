@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-25",
-  "updated_label": "25 декабря 2026",
+  "updated_at": "2026-12-30",
+  "updated_label": "30 декабря 2026",
   "telegram_channel": "https://t.me/sfpp_focus",
   "telegram_channel_label": "Telegram-канал «СФПП в фокусе»",
   "rbc_profile": "https://companies.rbc.ru/id/1267700000545-assotsiatsiya-sfpp/",
@@ -28,6 +28,25 @@
     }
   ],
   "items": [
+    {
+      "id": "rbc-duqRmsekY6",
+      "category": "rbc",
+      "featured": false,
+      "date": "2026-12-30",
+      "date_label": "30 декабря 2026",
+      "tag": "Ассоциация в РБК",
+      "title": "СФПП представила цифровую экосистему для развития пищевой индустрии",
+      "summary": "В публикации на «РБК Компании» рассказано о цифровой экосистеме, представленной 28 декабря на общем собрании членов Ассоциации «СФПП». «Поддержка.Tech», «НутриДосье», «НутриПротокол» и «НеПростоЕда» связаны в отраслевой маршрут: от мер поддержки и доказательной базы продукта до научной экспертизы и сведений для покупателя.",
+      "url": "news/sfpp-predstavila-tsifrovuyu-ekosistemu-dlya-razvitiya-pischevoj-industrii.html",
+      "cta": "Читать новость",
+      "source": "РБК Компании",
+      "links": [
+        {
+          "label": "Публикация в РБК Компании",
+          "url": "https://companies.rbc.ru/news/duqRmsekY6/sfpp-predstavila-tsifrovuyu-ekosistemu-dlya-razvitiya-pischevoj-industrii/"
+        }
+      ]
+    },
     {
       "id": "sfpp-popov-shensi-2026-12-25",
       "category": "editorial",
