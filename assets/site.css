@@ -758,3 +758,8 @@ section[id]{scroll-margin-top:88px}
 @media (max-width: 960px){
   .program-practice{grid-template-columns:1fr}
 }
+
+/* Compact ownership notice */
+footer.site-footer .copyright-owner,
+footer.site-footer > .wrap > p:only-child,
+footer.site-footer > .wrap > p:only-child a{font-size:max(12px,.75rem);font-weight:400;line-height:1.5;letter-spacing:normal;text-transform:none;overflow-wrap:anywhere}
