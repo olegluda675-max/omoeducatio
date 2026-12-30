@@ -331,6 +331,23 @@
     });
   });
 
+  // Educational inquiry: isolate the program CTA from the licensing defaults.
+  var programCta = document.querySelector("#programs .program-callout a[href='#inquiry']");
+  if(form && programCta){
+    programCta.addEventListener("click", function(){
+      var typeSel = form.querySelector("[name='type']");
+      var topicInp = form.querySelector("[name='topic']");
+      if(typeSel) typeSel.value = "Научное и образовательное сотрудничество";
+      if(topicInp && topicInp.value === "Вывод функционального продукта в сети (НутриПротокол + НутриДосье)"){
+        topicInp.value = "";
+      }
+      form.querySelectorAll("[name='service']").forEach(function(service){
+        service.checked = false;
+      });
+      buildBrief();
+    });
+  }
+
   var copyBtn = document.querySelector("[data-brief-copy]");
   if(copyBtn){
     copyBtn.addEventListener("click", function(){
