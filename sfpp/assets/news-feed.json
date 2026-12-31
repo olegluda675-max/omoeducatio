@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-30",
-  "updated_label": "30 декабря 2026",
+  "updated_at": "2026-12-31",
+  "updated_label": "31 декабря 2026",
   "telegram_channel": "https://t.me/sfpp_focus",
   "telegram_channel_label": "Telegram-канал «СФПП в фокусе»",
   "rbc_profile": "https://companies.rbc.ru/id/1267700000545-assotsiatsiya-sfpp/",
@@ -28,6 +28,37 @@
     }
   ],
   "items": [
+    {
+      "id": "sfpp-itogi-goda-2026-filmy",
+      "category": "editorial",
+      "featured": false,
+      "date": "2026-12-31",
+      "date_label": "31 декабря 2026",
+      "tag": "Новости Ассоциации",
+      "title": "Итоги года: цифровая экосистема СФПП и два фильма серии «Питание нового поколения»",
+      "summary": "В конце 2026 года рынок функционального питания получил несколько ясных сигналов: государственная цветовая навигация «Светофор» в «Честном знаке», разграничение допуска ингредиента и доказанной пользы в Китае и запуск новых российских производств. Ответом Ассоциации «СФПП» стала цифровая экосистема, представленная 28 декабря, и два итоговых фильма.",
+      "url": "news/itogi-goda-2026-cifrovaya-ekosistema-i-filmy.html",
+      "cta": "Читать новость",
+      "source": "Ассоциация «СФПП»",
+      "links": [
+        {
+          "label": "YouTube: Ассоциация «СФПП»: итоги 2026 года и планы на 2027 год",
+          "url": "https://youtu.be/2jTbDpdiBVM"
+        },
+        {
+          "label": "RuTube: Ассоциация «СФПП»: итоги 2026 года и планы на 2027 год",
+          "url": "https://rutube.ru/video/02eefbeab60e932c6a64669fcd15b1f3/"
+        },
+        {
+          "label": "YouTube: Цифровая экосистема Ассоциации «СФПП»: пять сервисов для пищевой отрасли",
+          "url": "https://youtu.be/NbpAD5c1a8M"
+        },
+        {
+          "label": "RuTube: Цифровая экосистема Ассоциации «СФПП»: пять сервисов для пищевой отрасли",
+          "url": "https://rutube.ru/video/7d410a92792090bf11caf1de0cd329c8/"
+        }
+      ]
+    },
     {
       "id": "rbc-duqRmsekY6",
       "category": "rbc",
